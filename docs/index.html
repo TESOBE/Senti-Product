@@ -681,6 +681,12 @@
       <li><b>Reviews code for security</b>Even where the logs show nothing, it reviews each reachable service for problems such as SQL injection and missing authorisation checks. It also reads SonarCloud's and other security results.</li>
       <li><b>Highlights the most important</b>A web page and digest show the most important suggestions at a time. Senti learns from the team's ratings and dismissals.</li>
       <li><b>Fixes, with a person in charge</b>On request, the agent edits the code, runs tests and stages the change. The developer can change the commit message. Creating issues and pull requests are natural extensions.</li>
+      <li><b>Takes observations from people</b>Someone can give Senti an observation, such as an error on a page or a log file from one installation. The agent looks into it with the source code at once and raises a finding where there is something to fix.</li>
+      <li><b>Follows the team's focus</b>For each service, the team says in its own words what Senti should look at first. Every AI run is told, and findings within the focus rank higher.</li>
+      <li><b>Scans container images</b>When a service's image changes, or once a day, Senti scans it with Trivy. It keeps the high and critical vulnerabilities that have a fix, for the base image and for the app's libraries.</li>
+      <li><b>Checks CI builds</b>It reads each service's GitHub Actions builds and records a failed build as a finding, which the agent can then fix.</li>
+      <li><b>Works with other Sentis</b>Optionally, Senti tells other people's Sentis what it is working on, through an OBP-API's Signal channel.</li>
+      <li><b>Groups your changes into commits</b>For any service with a checkout, the Changes page lists the uncommitted files and the agent suggests how to split them into small, focused commits, each with a message. The developer edits the messages, moves files between groups, reads each file's diff beside the list, opens it in their editor, and stages and commits one group at a time, in any order.</li>
     </ul>
   </section>
 
@@ -774,7 +780,7 @@
       <li><b>Your services</b>Each API, app, site and service you want watched, and the repository each is built from</li>
       <li><b>Your environments</b>Every instance, from a developer's laptop through test and staging to production, by the names your teams use</li>
       <li><b>Your logs and metrics</b>Read from where you already keep them, such as Prometheus and Loki, with read-only credentials of its own</li>
-      <li><b>Your kind of code</b>Spring Boot, SvelteKit, Vue, Scala and more: what Senti should know about your languages and frameworks, how you build and test, and what matters most to you</li>
+      <li><b>Your kind of code</b>Spring Boot, SvelteKit, Vue, Scala, Python and more: what Senti should know about your languages and frameworks, how you build and test, and what matters most to you</li>
     </ul>
   </section>
 
@@ -784,10 +790,10 @@
       <table>
         <thead><tr><th scope="col">Area</th><th scope="col">What is needed</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Server</th><td>One Linux host or container with Python 3.11+, git and Claude Code. Data is kept in local SQLite files.</td></tr>
+          <tr><th scope="row">Server</th><td>One Linux host or container with Python 3.11+, git and Claude Code. Data is kept in local SQLite files. Trivy, to scan container images (its vulnerability database takes a few GB).</td></tr>
           <tr><th scope="row">Network</th><td>Outbound HTTPS to the watched systems (or their Prometheus and Loki), the identity provider and the AI model. Inbound only to the Senti web page.</td></tr>
           <tr><th scope="row">Monitored system</th><td>Any service with its logs in Loki and its metrics in Prometheus. Configured for OBP: OBP-API's own log cache (Redis) and Telemetry, and its apps. Custom connectors are possible.</td></tr>
-          <tr><th scope="row">Access</th><td>Its own machine identity (OAuth2 client credentials from the company's OpenID Connect provider), with read-only Scopes. No user account. Read access to Prometheus and Loki.</td></tr>
+          <tr><th scope="row">Access</th><td>Its own machine identity (OAuth2 client credentials from the company's OpenID Connect provider), with read-only Scopes. No user account. Read access to Prometheus and Loki. Read access to the GitHub Actions builds.</td></tr>
           <tr><th scope="row">Source code</th><td>A checkout of the running code on the same host, read with git.</td></tr>
           <tr><th scope="row">AI model</th><td>Claude Code with an Anthropic account or API key.</td></tr>
           <tr><th scope="row">Data to the model</th><td>Log patterns with samples, metrics and source code. Sensitive values are masked in the logs, but the model provider must be approved for source code and log data.</td></tr>
