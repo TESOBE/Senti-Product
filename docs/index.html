@@ -658,7 +658,7 @@
       <div class="look">
         <p class="num">02</p>
         <h3>Logs</h3>
-        <p>One record per event: a request, an error, a retry. Senti groups the lines that describe the same problem, even when their ids, numbers and emails differ, then counts each problem over time. A thousand timeouts become one finding, not a thousand alerts.</p>
+        <p>One record per event: a request, an error, a retry. Senti groups the lines that describe the same problem, even when their ids, numbers and emails differ, then counts each problem over time. A thousand timeouts become one finding, not a thousand alerts. Before a line is kept, sensitive values such as user names, emails, ids, tokens and account numbers are replaced by keyed hashes, so patterns still show but the values cannot be read back.</p>
       </div>
       <div class="look">
         <p class="num">03</p>
