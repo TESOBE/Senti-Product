@@ -677,16 +677,21 @@
     <div class="sechead"><h2>What it does</h2></div>
     <ul class="points">
       <li><b>Watches development and running systems</b>Every 2 minutes it reads error logs and metrics. It groups log lines that describe the same problem and compares each hour with the hours before, so new or growing problems stand out. This part uses no AI.</li>
-      <li><b>Finds causes</b>When something new has happened, the AI agent reads these figures and the source code of the exact version that is running. Each finding is scored by impact, confidence, effort and trend, with evidence.</li>
-      <li><b>Reviews code for security</b>Even where the logs show nothing, it reviews each reachable service for problems such as SQL injection and missing authorisation checks. It also reads SonarCloud's and other security results.</li>
+      <li><b>Finds causes</b>When something new has happened, the AI agent reads these figures and the source code of the exact version that is running. Each finding is scored by impact, confidence, effort and trend, with evidence, and shows the lines of code it is about.</li>
+      <li><b>Reviews code for security</b>Even where the logs show nothing, it reviews each reachable service for problems such as SQL injection and missing authorisation checks, including services it cannot watch running. It also reads SonarCloud's results for each service, splitting a monorepo's project between its apps by folder.</li>
+      <li><b>Checks cryptography</b>Every AI run knows what quantum computers will break, and suggests what to use instead where the code relies on it.</li>
       <li><b>Highlights the most important</b>A web page and digest show the most important suggestions at a time. Senti learns from the team's ratings and dismissals.</li>
-      <li><b>Fixes, with a person in charge</b>On request, the agent edits the code, runs tests and stages the change. The developer can change the commit message. Creating issues and pull requests are natural extensions.</li>
-      <li><b>Takes observations from people</b>Someone can give Senti an observation, such as an error on a page or a log file from one installation. The agent looks into it with the source code at once and raises a finding where there is something to fix.</li>
+      <li><b>Fixes, with a person in charge</b>On request, the agent edits the code in a separate working copy, runs the tests and stages the change. Fixes are prepared in the background, a few ahead, and wait for the developer to review, change the commit message and commit. The queue can be paused, reordered and snoozed. Where a change falls outside what the agent may edit, it writes a script for the developer to run. Creating issues and pull requests are natural extensions.</li>
+      <li><b>Builds features in small steps</b>Someone describes a feature in their own words. The agent plans it in small parts and builds one part, one commit, at a time through the same queue, each reviewed like a fix.</li>
+      <li><b>Works towards goals</b>The team sets medium and long term goals for each system. Every AI run is told them, and Senti suggests the next step towards each one.</li>
+      <li><b>Measures resilience</b>The Resilience score shows how well each service's code resists careless changes, commit by commit. Senti makes small careless edits in a throwaway copy and checks that the tests catch them, and adds test coverage, SonarCloud's measures, its own history and the cryptography in the code. Each issue it finds can become a goal or a feature.</li>
+      <li><b>Takes observations from people</b>Someone can give Senti an observation, such as an error on a page or a log file from one installation. The agent looks into it with the source code at once and raises a finding where there is something to fix. Findings, observations and features share one list, one set of numbers and the same buttons.</li>
       <li><b>Follows the team's focus</b>For each service, the team says in its own words what Senti should look at first. Every AI run is told, and findings within the focus rank higher.</li>
       <li><b>Scans container images</b>When a service's image changes, or once a day, Senti scans it with Trivy. It keeps the high and critical vulnerabilities that have a fix, for the base image and for the app's libraries.</li>
-      <li><b>Checks CI builds</b>It reads each service's GitHub Actions builds and records a failed build as a finding, which the agent can then fix.</li>
-      <li><b>Works with other Sentis</b>Optionally, Senti tells other people's Sentis what it is working on, through an OBP-API's Signal channel.</li>
-      <li><b>Groups your changes into commits</b>For any service with a checkout, the Changes page lists the uncommitted files and the agent suggests how to split them into small, focused commits, each with a message. The developer edits the messages, moves files between groups, reads each file's diff beside the list, opens it in their editor, and stages and commits one group at a time, in any order.</li>
+      <li><b>Checks CI builds</b>It reads each service's GitHub Actions builds. When one fails, it queues the fix of the build first, by itself.</li>
+      <li><b>Works with other Sentis</b>Optionally, Senti tells other people's Sentis what it is working on, through an OBP-API's Signal channel, so two teams do not fix the same thing. People can ask another Senti about a finding, and see the question on the matching finding there.</li>
+      <li><b>Groups your changes into commits</b>For any service with a checkout, the Changes page lists the uncommitted files and the agent suggests how to split them into small, focused commits, each with a message. The developer edits the messages, moves files between groups, reads each file's diff beside the list, opens it in their editor, and stages and commits one group at a time, in any order. They can also discuss a group with the agent before committing it.</li>
+      <li><b>Keeps personal data out</b>Before a log line is kept, email addresses, ids, IP addresses, tokens, passwords, account and card numbers are replaced by a keyed hash. The same value has the same hash everywhere, so patterns still show, but the value cannot be read back.</li>
     </ul>
   </section>
 
@@ -780,7 +785,7 @@
       <li><b>Your services</b>Each API, app, site and service you want watched, and the repository each is built from</li>
       <li><b>Your environments</b>Every instance, from a developer's laptop through test and staging to production, by the names your teams use</li>
       <li><b>Your logs and metrics</b>Read from where you already keep them, such as Prometheus and Loki, with read-only credentials of its own</li>
-      <li><b>Your kind of code</b>Spring Boot, SvelteKit, Vue, Scala, Python and more: what Senti should know about your languages and frameworks, how you build and test, and what matters most to you</li>
+      <li><b>Your kind of code</b>Spring Boot, SvelteKit, Vue, Scala, Python, Rust, Go and more: what Senti should know about your languages and frameworks, how you build and test, and what matters most to you</li>
     </ul>
   </section>
 
@@ -795,10 +800,10 @@
           <tr><th scope="row">Monitored system</th><td>Any service with its logs in Loki and its metrics in Prometheus. Configured for OBP: OBP-API's own log cache (Redis) and Telemetry, and its apps. Custom connectors are possible.</td></tr>
           <tr><th scope="row">Access</th><td>Its own machine identity (OAuth2 client credentials from the company's OpenID Connect provider), with read-only Scopes. No user account. Read access to Prometheus and Loki. Read access to the GitHub Actions builds.</td></tr>
           <tr><th scope="row">Source code</th><td>A checkout of the running code on the same host, read with git.</td></tr>
-          <tr><th scope="row">AI model</th><td>Claude Code with an Anthropic account or API key.</td></tr>
-          <tr><th scope="row">Data to the model</th><td>Log patterns with samples, metrics and source code. Sensitive values are masked in the logs, but the model provider must be approved for source code and log data.</td></tr>
+          <tr><th scope="row">AI model</th><td>Claude Code with an Anthropic account or API key, or pointed at a model on the company's own servers through an Anthropic-compatible API.</td></tr>
+          <tr><th scope="row">Data to the model</th><td>Log patterns with samples, metrics and source code. Personal data and secrets in log samples are replaced by keyed hashes before they are stored, but the model provider must be approved for source code and log data. With a model on the company's own servers, nothing leaves them.</td></tr>
           <tr><th scope="row">Cost control</th><td>A Claude Max plan, or a spending cap per run. Analysis runs only when something is new.</td></tr>
-          <tr><th scope="row">Isolation</th><td>Runs as its own operating system user. The agent may only run Senti's commands and read-only git, and write to its work folder.</td></tr>
+          <tr><th scope="row">Isolation</th><td>Runs as its own operating system user. The agent may only run Senti's commands and read-only git, and write to its work folder. Each AI run is held to its own instance or service, and fixes are prepared in a separate working copy.</td></tr>
           <tr><th scope="row">Web page</th><td>Runs on localhost, or behind the company's authenticating reverse proxy.</td></tr>
           <tr><th scope="row">People</th><td>Someone to set up access to the logs and telemetry; developers who own the code and decide on fixes.</td></tr>
         </tbody>
@@ -818,7 +823,7 @@
     <div class="sechead"><h2>Running OBP?</h2></div>
     <div class="obp-box">
       <h3><span class="obp-dot" aria-hidden="true"></span>Senti configured for OBP</h3>
-      <p>Senti comes ready for the Open Bank Project: OBP-API and its apps, API Explorer, API Manager, the Portal, Cohort and OBP-OIDC. Point it at your OBP-API and it finds the apps by itself, and it already knows OBP's Roles, connectors and history.</p>
+      <p>Senti comes ready for the Open Bank Project: OBP-API and its apps, API Explorer, API Manager, the Portal, Cohort, Conformator, OBP-OIDC, Opey II, OBP-MCP and OBP-Stripe. Point it at your OBP-API and it finds the apps by itself, and it already knows OBP's Roles, connectors and history.</p>
       <p><a href="https://obp-api-product.tesobe.com/senti.html">More about Senti configured for OBP</a></p>
     </div>
   </section>
