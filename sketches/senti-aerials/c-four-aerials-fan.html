@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TESOBE Senti: watches your APIs and apps, and suggests security and performance fixes</title>
+<meta name="description" content="TESOBE Senti is an AI agent that runs beside development, staging and production systems. It combines their logs, metrics and telemetry with the source code behind them, finds the bugs, slowdowns and security holes that matter most, and proposes code fixes for a developer to review.">
+<!-- seo: written by scripts/update_seo.py; change the page list there, not here -->
+<link rel="canonical" href="https://senti.tesobe.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TESOBE Senti">
+<meta property="og:title" content="TESOBE Senti: watches your APIs and apps, and suggests security and performance fixes">
+<meta property="og:description" content="TESOBE Senti is an AI agent that runs beside development, staging and production systems. It combines their logs, metrics and telemetry with the source code behind them, finds the bugs, slowdowns and security holes that matter most, and proposes code fixes for a developer to review.">
+<meta property="og:url" content="https://senti.tesobe.com/">
+<meta property="og:image" content="https://senti.tesobe.com/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TESOBE Senti: watches your APIs and apps, and suggests what matters">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TESOBE Senti: watches your APIs and apps, and suggests security and performance fixes">
+<meta name="twitter:description" content="TESOBE Senti is an AI agent that runs beside development, staging and production systems. It combines their logs, metrics and telemetry with the source code behind them, finds the bugs, slowdowns and security holes that matter most, and proposes code fixes for a developer to review.">
+<meta name="twitter:image" content="https://senti.tesobe.com/img/social.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.tesobe.com/#organization",
+   "name": "TESOBE GmbH",
+   "url": "https://www.tesobe.com",
+   "sameAs": [
+    "https://github.com/OpenBankProject",
+    "https://www.openbankproject.com"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://senti.tesobe.com/#website",
+   "url": "https://senti.tesobe.com/",
+   "name": "TESOBE Senti",
+   "publisher": {
+    "@id": "https://www.tesobe.com/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://senti.tesobe.com/#webpage",
+   "url": "https://senti.tesobe.com/",
+   "name": "TESOBE Senti: watches your APIs and apps, and suggests security and performance fixes",
+   "description": "TESOBE Senti is an AI agent that runs beside development, staging and production systems. It combines their logs, metrics and telemetry with the source code behind them, finds the bugs, slowdowns and security holes that matter most, and proposes code fixes for a developer to review.",
+   "isPartOf": {
+    "@id": "https://senti.tesobe.com/#website"
+   },
+   "inLanguage": "en",
+   "mainEntity": {
+    "@id": "https://senti.tesobe.com/#software"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://senti.tesobe.com/#software",
+   "name": "TESOBE Senti",
+   "description": "TESOBE Senti is an AI agent that runs beside development, staging and production systems. It combines their logs, metrics and telemetry with the source code behind them, finds the bugs, slowdowns and security holes that matter most, and proposes code fixes for a developer to review.",
+   "url": "https://senti.tesobe.com/",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Linux, Docker, Kubernetes",
+   "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+   "author": {
+    "@id": "https://www.tesobe.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://www.tesobe.com/#organization"
+   }
+  }
+ ]
+}
+</script>
+<!-- /seo -->
+<link rel="icon" type="image/svg+xml" href="../../docs/img/senti.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Karla:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --ground:#ECEFEF;
+    --surface:#FFFFFF;
+    --ink:#1B2032;
+    --ink-2:#434C50;
+    --muted:#78828C;
+    --rule:#D5DADC;
+    --rule-strong:#BDC4C8;
+    --brand:#4FC4F4;
+    --accent:#15759B;
+    --accent-soft:#E3F3FA;
+    --obp:#51B265;
+    --obp-deep:#35804A;
+    --masthead:#1B2032;
+    --masthead-ink-2:#AEB6C0;
+    --sans:"Poppins","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --body:"Karla","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#141926;
+      --surface:#1E2433;
+      --ink:#E9EDF0;
+      --ink-2:#AEB7C2;
+      --muted:#7F8895;
+      --rule:#2B3244;
+      --rule-strong:#3A435A;
+      --accent:#6FD3F8;
+      --accent-soft:#12303E;
+      --obp-deep:#77CC8B;
+      --masthead:#0F1420;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#141926;
+    --surface:#1E2433;
+    --ink:#E9EDF0;
+    --ink-2:#AEB7C2;
+    --muted:#7F8895;
+    --rule:#2B3244;
+    --rule-strong:#3A435A;
+    --accent:#6FD3F8;
+    --accent-soft:#12303E;
+    --obp-deep:#77CC8B;
+    --masthead:#0F1420;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:788px; margin:0 auto; padding-inline:24px; padding-block:8px 72px}
+  @media (max-width:520px){ .page{padding-inline:16px; padding-block:4px 56px} }
+
+  a{color:var(--accent); text-underline-offset:3px; text-decoration-thickness:1px}
+  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+  .eyebrow{
+    font-family:var(--mono); font-size:11.5px; font-weight:500;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0;
+  }
+
+  /* ---- masthead ---- */
+  .masthead{background:var(--masthead); padding-block:34px 40px; padding-inline:24px}
+  .mast-inner{max-width:788px; margin:0 auto}
+  .logo{display:block; width:164px; height:auto; margin:0 0 24px}
+  .masthead h1{color:#fff}
+  .masthead .lede{color:var(--masthead-ink-2)}
+  .masthead .lede strong{color:#fff; font-weight:600}
+  .masthead .eyebrow{color:var(--brand)}
+  .brand-line{display:flex; align-items:center; gap:12px}
+  .senti-mark{width:40px; height:43px; flex:none}
+  @media (max-width:520px){ .masthead{padding-inline:16px} }
+  h1{
+    font-family:var(--sans); font-weight:700;
+    font-size:clamp(34px,6.6vw,52px); line-height:1.04; letter-spacing:-.021em;
+    text-wrap:balance; margin:18px 0 0;
+  }
+  .lede{font-size:19px; line-height:1.58; max-width:60ch; margin:20px 0 0}
+
+  /* ---- the animation ---- */
+  .watch{margin:34px 0 0}
+  .watch svg{display:block; width:100%; height:auto}
+  .watch figcaption{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; color:var(--masthead-ink-2); margin-top:12px}
+
+  .sv .mono{font-family:var(--mono)}
+  .sv .sans{font-family:var(--sans)}
+  .sv .body{font-family:var(--body)}
+  .sv .anim{animation-duration:26s; animation-timing-function:ease-in-out; animation-iteration-count:infinite}
+  .sv .beam, .sv .ring, .sv .scan, .sv .hl, .sv .row, .sv .think, .sv .st2, .sv .st3{opacity:0}
+  .sv .pupil, .sv .lid{transform-box:fill-box; transform-origin:center}
+
+  /* 26s loop: look at the four panels and gather (0-53%), think (54-65%), report (66-97%) */
+  #beam1, #ring1{animation-name:look1}
+  #beam2, #ring2{animation-name:look2}
+  #beam3, #ring3{animation-name:look3}
+  #beam4, #ring4{animation-name:look4}
+  @keyframes look1{0%,1%{opacity:0} 3%,12%{opacity:1} 14%,100%{opacity:0}}
+  @keyframes look2{0%,14%{opacity:0} 16%,25%{opacity:1} 27%,100%{opacity:0}}
+  @keyframes look3{0%,27%{opacity:0} 29%,38%{opacity:1} 40%,100%{opacity:0}}
+  @keyframes look4{0%,40%{opacity:0} 42%,51%{opacity:1} 53%,100%{opacity:0}}
+
+  #scan1{animation-name:scan1}
+  #scan2{animation-name:scan2}
+  #scan3{animation-name:scan3}
+  #scan4{animation-name:scan4}
+  @keyframes scan1{0%,3%{opacity:0; transform:translateY(0)} 4%{opacity:1; transform:translateY(0)} 11%{opacity:1; transform:translateY(86px)} 13%,100%{opacity:0; transform:translateY(86px)}}
+  @keyframes scan2{0%,16%{opacity:0; transform:translateY(0)} 17%{opacity:1; transform:translateY(0)} 24%{opacity:1; transform:translateY(86px)} 26%,100%{opacity:0; transform:translateY(86px)}}
+  @keyframes scan3{0%,29%{opacity:0; transform:translateX(0)} 30%{opacity:1; transform:translateX(0)} 37%{opacity:1; transform:translateX(134px)} 39%,100%{opacity:0; transform:translateX(134px)}}
+  @keyframes scan4{0%,42%{opacity:0; transform:translateY(0)} 43%{opacity:1; transform:translateY(0)} 50%{opacity:1; transform:translateY(86px)} 52%,100%{opacity:0; transform:translateY(86px)}}
+
+  /* what Senti gathers stays marked until the report is done */
+  #hl1{animation-name:hl1}
+  #hl2{animation-name:hl2}
+  #hl3{animation-name:hl3}
+  #hl4{animation-name:hl4}
+  @keyframes hl1{0%,8%{opacity:0} 10%,96%{opacity:1} 99%,100%{opacity:0}}
+  @keyframes hl2{0%,21%{opacity:0} 23%,96%{opacity:1} 99%,100%{opacity:0}}
+  @keyframes hl3{0%,34%{opacity:0} 36%,96%{opacity:1} 99%,100%{opacity:0}}
+  @keyframes hl4{0%,47%{opacity:0} 49%,96%{opacity:1} 99%,100%{opacity:0}}
+
+  /* the report, after thinking */
+  #row1{animation-name:row1}
+  #row2{animation-name:row2}
+  #row2b{animation-name:row2b}
+  #row3{animation-name:row3}
+  @keyframes row1{0%,65%{opacity:0; transform:translateX(10px)} 68%,96%{opacity:1; transform:translateX(0)} 99%,100%{opacity:0; transform:translateX(0)}}
+  @keyframes row2{0%,69%{opacity:0; transform:translateX(10px)} 72%,96%{opacity:1; transform:translateX(0)} 99%,100%{opacity:0; transform:translateX(0)}}
+  @keyframes row2b{0%,72%{opacity:0; transform:translateX(10px)} 75%,96%{opacity:1; transform:translateX(0)} 99%,100%{opacity:0; transform:translateX(0)}}
+  @keyframes row3{0%,75%{opacity:0; transform:translateX(10px)} 78%,96%{opacity:1; transform:translateX(0)} 99%,100%{opacity:0; transform:translateX(0)}}
+
+  /* the eye: looks at each panel, closes to think, then looks at the digest */
+  .sv .pupil{animation-name:gaze, pupil}
+  @keyframes gaze{
+    0%{transform:translate(0,0)}
+    2%,13%{transform:translate(-3px,-9px)}
+    15%,26%{transform:translate(3px,-9px)}
+    28%,39%{transform:translate(7px,-7px)}
+    41%,52%{transform:translate(9px,-5px)}
+    55%,64%{transform:translate(0,0)}
+    67%,96%{transform:translate(9px,3px)}
+    100%{transform:translate(0,0)}
+  }
+  /* the ring: at rest it leans 25 degrees, as in the logo; it turns the green aerial to point at the middle of each panel, spins once while Senti thinks, then points at the briefing */
+  .sv .halo{transform-box:view-box; transform-origin:150px 318px; transform:rotate(25deg); animation-name:halo; transition:transform .35s ease-out}
+  @keyframes halo{
+    0%{transform:rotate(25deg)}
+    2%,13%{transform:rotate(-11deg)}
+    15%,26%{transform:rotate(31deg)}
+    28%,39%{transform:rotate(55deg)}
+    41%,53%{transform:rotate(66deg)}
+    65%{transform:rotate(426deg)}
+    67%,96%{transform:rotate(468deg)}
+    100%{transform:rotate(385deg)}
+  }
+  /* each aerial's knob turns green while Senti looks at its panel */
+  .sv .knob{opacity:0}
+  #k1{animation-name:look1} #k2{animation-name:look2} #k3{animation-name:look3} #k4{animation-name:look4}
+  .sv.focus .knob{opacity:0}
+  .sv.f1 #k1, .sv.f2 #k2, .sv.f3 #k3, .sv.f4 #k4{opacity:1}
+  @keyframes pupil{0%,53.5%{opacity:1} 54%,65%{opacity:0} 65.5%,100%{opacity:1}}
+  .sv .think{animation-name:think}
+  @keyframes think{0%,53.5%{opacity:0} 54%,65%{opacity:1} 65.5%,100%{opacity:0}}
+  .sv .think circle{transform-box:fill-box; transform-origin:center; animation:dot 1.1s ease-in-out infinite}
+  .sv .think circle:nth-child(2){animation-delay:.18s}
+  .sv .think circle:nth-child(3){animation-delay:.36s}
+  @keyframes dot{0%,60%,100%{transform:translateY(0); opacity:.45} 30%{transform:translateY(-4px); opacity:1}}
+  .sv .lid{animation-name:blink}
+  @keyframes blink{
+    0%,14.1%{transform:scaleY(1)} 14.5%{transform:scaleY(.08)} 14.9%,27.1%{transform:scaleY(1)} 27.5%{transform:scaleY(.08)}
+    27.9%,40.1%{transform:scaleY(1)} 40.5%{transform:scaleY(.08)} 40.9%,53.4%{transform:scaleY(1)} 53.8%{transform:scaleY(.08)}
+    54.2%,65.1%{transform:scaleY(1)} 65.5%{transform:scaleY(.08)} 65.9%,100%{transform:scaleY(1)}
+  }
+
+  /* status under Senti: watching, thinking, reporting */
+  .sv .st1{animation-name:st1}
+  .sv .st2{animation-name:st2}
+  .sv .st3{animation-name:st3}
+  @keyframes st1{0%,53%{opacity:1} 54%,97%{opacity:0} 99%,100%{opacity:1}}
+  @keyframes st2{0%,53%{opacity:0} 54%,65%{opacity:1} 66%,100%{opacity:0}}
+  @keyframes st3{0%,65%{opacity:0} 66%,97%{opacity:1} 99%,100%{opacity:0}}
+  .sv .live{animation:live 2s ease-in-out infinite}
+  @keyframes live{0%,100%{opacity:1} 50%{opacity:.25}}
+  .sv .pulse{transform-box:fill-box; transform-origin:center; animation:pulse 1.4s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.6); opacity:.9} 100%{transform:scale(2.2); opacity:0}}
+
+
+  /* digest feed while Senti watches and thinks */
+  .sv .feed{opacity:0}
+  #fl1{animation-name:fl1} #fa1{animation-name:fa1} #fb1{animation-name:fb1}
+  @keyframes fl1{0%,2%{opacity:0} 3%,63%{opacity:1} 65%,100%{opacity:0}}
+  @keyframes fa1{0%,2%{opacity:0} 3%,8%{opacity:1} 9%,100%{opacity:0}}
+  @keyframes fb1{0%,9%{opacity:0} 10%,63%{opacity:1} 65%,100%{opacity:0}}
+  #fl2{animation-name:fl2} #fa2{animation-name:fa2} #fb2{animation-name:fb2}
+  @keyframes fl2{0%,15%{opacity:0} 16%,63%{opacity:1} 65%,100%{opacity:0}}
+  @keyframes fa2{0%,15%{opacity:0} 16%,21%{opacity:1} 22%,100%{opacity:0}}
+  @keyframes fb2{0%,22%{opacity:0} 23%,63%{opacity:1} 65%,100%{opacity:0}}
+  #fl3{animation-name:fl3} #fa3{animation-name:fa3} #fb3{animation-name:fb3}
+  @keyframes fl3{0%,28%{opacity:0} 29%,63%{opacity:1} 65%,100%{opacity:0}}
+  @keyframes fa3{0%,28%{opacity:0} 29%,34%{opacity:1} 35%,100%{opacity:0}}
+  @keyframes fb3{0%,35%{opacity:0} 36%,63%{opacity:1} 65%,100%{opacity:0}}
+  #fl4{animation-name:fl4} #fa4{animation-name:fa4} #fb4{animation-name:fb4}
+  @keyframes fl4{0%,41%{opacity:0} 42%,63%{opacity:1} 65%,100%{opacity:0}}
+  @keyframes fa4{0%,41%{opacity:0} 42%,47%{opacity:1} 48%,100%{opacity:0}}
+  @keyframes fb4{0%,48%{opacity:0} 49%,63%{opacity:1} 65%,100%{opacity:0}}
+  #ft1{animation-name:ft1} #ft2{animation-name:ft1} #ft3{animation-name:ft3}
+  @keyframes ft1{0%,53.5%{opacity:0} 54.5%,63%{opacity:1} 65%,100%{opacity:0}}
+  @keyframes ft3{0%,58%{opacity:0} 59%,63%{opacity:1} 65%,100%{opacity:0}}
+  .sv.focus .feed{opacity:0}
+
+  /* click a panel: Senti looks at it and explains */
+  .sv .panel{cursor:pointer; outline:none}
+  .sv .digest{cursor:default}
+  .sv.focus .digest{cursor:pointer}
+  .sv .panel:hover > rect:first-of-type, .sv .panel:focus-visible > rect:first-of-type{stroke:#4FC4F4}
+  .sv .info{opacity:0; transition:opacity .25s}
+  .sv #dhead{transition:opacity .25s}
+  .sv .pupil{transition:transform .35s ease-out}
+  .sv.focus .anim{animation-name:none !important}
+  .sv.focus .think{opacity:0}
+  .sv.focus .row, .sv.focus .beam, .sv.focus .ring, .sv.focus .scan, .sv.focus .hl, .sv.focus #dhead{opacity:0}
+  .sv.f1 #beam1, .sv.f1 #ring1, .sv.f1 #hl1, .sv.f1 #info1,
+  .sv.f2 #beam2, .sv.f2 #ring2, .sv.f2 #hl2, .sv.f2 #info2,
+  .sv.f3 #beam3, .sv.f3 #ring3, .sv.f3 #hl3, .sv.f3 #info3,
+  .sv.f4 #beam4, .sv.f4 #ring4, .sv.f4 #hl4, .sv.f4 #info4{opacity:1}
+  .sv.f1 .pupil{transform:translate(-3px,-9px)}
+  .sv.f2 .pupil{transform:translate(3px,-9px)}
+  .sv.f3 .pupil{transform:translate(7px,-7px)}
+  .sv.f4 .pupil{transform:translate(9px,-5px)}
+  .sv.f1 .halo{transform:rotate(-11deg)}
+  .sv.f2 .halo{transform:rotate(31deg)}
+  .sv.f3 .halo{transform:rotate(55deg)}
+  .sv.f4 .halo{transform:rotate(66deg)}
+
+  @media (prefers-reduced-motion: reduce){
+    .sv *{animation:none !important}
+    .sv .hl, .sv .row{opacity:1}
+  }
+
+  /* ---- sections ---- */
+  section{margin-top:56px}
+  .sechead{border-top:1px solid var(--rule); padding-top:14px; margin-bottom:22px}
+  .sechead h2{font-family:var(--sans); font-weight:600; font-size:21px; letter-spacing:-.012em; margin:0}
+  .intro{font-size:16.5px; line-height:1.6; color:var(--ink-2); margin:0 0 22px; max-width:62ch}
+
+  /* ---- what Senti looks at ---- */
+  .looks{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule)}
+  @media (max-width:700px){ .looks{grid-template-columns:1fr} }
+  .look{background:var(--surface); padding:22px 20px 24px}
+  .look .num{font-family:var(--mono); font-size:11.5px; letter-spacing:.13em; color:var(--accent); margin:0 0 10px}
+  .look h3{font-family:var(--sans); font-size:17px; font-weight:600; letter-spacing:-.01em; margin:0 0 10px}
+  .look p{font-size:15.5px; line-height:1.55; color:var(--ink-2); margin:0}
+
+  /* ---- how it works ---- */
+  .flow{margin:0; background:var(--surface); border:1px solid var(--rule); padding:12px}
+  .flow svg{display:block; width:100%; height:auto}
+  @media (max-width:600px){ .flow{overflow-x:auto} .flow svg{min-width:600px} }
+  .flow .box{fill:none; stroke:var(--rule-strong); stroke-width:1.25}
+  .flow .box.main{fill:var(--accent-soft); stroke:var(--accent); stroke-width:2}
+  .flow .name{fill:var(--ink); font-family:var(--sans); font-weight:600; font-size:14px}
+  .flow .line{fill:var(--ink-2); font-family:var(--body); font-size:13.5px}
+  .flow .edge path{fill:none; stroke:var(--muted); stroke-width:1.25}
+  .flow .head{fill:var(--muted)}
+  .flow .elabel{fill:var(--muted); font-family:var(--mono); font-size:11px}
+  /* ---- services and instances ---- */
+  .fleet{overflow-x:auto; border:1px solid var(--rule); background:var(--surface); margin:0 0 26px}
+  .fleet table{border-collapse:collapse; width:100%; min-width:560px}
+  .fleet th, .fleet td{padding:12px 14px; text-align:left; border-top:1px solid var(--rule); vertical-align:top}
+  .fleet thead th{border-top:0; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500}
+  .fleet tbody th{font-family:var(--sans); font-size:15px; font-weight:600; color:var(--ink)}
+  .fleet tbody th span{display:block; font-family:var(--mono); font-size:11.5px; font-weight:400; color:var(--muted); margin-top:3px}
+  .fleet td{font-family:var(--mono); font-size:13px; color:var(--ink-2)}
+  .fleet td.live{color:var(--accent); font-weight:500}
+
+  /* ---- requirements ---- */
+  .req{overflow-x:auto; border:1px solid var(--rule); background:var(--surface)}
+  .req table{border-collapse:collapse; width:100%; min-width:520px}
+  .req th, .req td{padding:12px 14px; text-align:left; vertical-align:top; border-top:1px solid var(--rule); font-size:15px; line-height:1.5}
+  .req thead th{border-top:0; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500}
+  .req tbody th{font-family:var(--sans); font-weight:600; color:var(--ink); white-space:nowrap; width:11em}
+  .req td{color:var(--ink-2)}
+
+  /* ---- lists ---- */
+  .points{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:16px 28px}
+  @media (max-width:640px){ .points{grid-template-columns:1fr} }
+  .points li{font-size:15.5px; line-height:1.5; padding-left:18px; position:relative; color:var(--ink-2)}
+  .points li::before{content:""; position:absolute; left:0; top:.62em; width:7px; height:1.5px; background:var(--brand)}
+  .points b{display:block; font-family:var(--sans); font-size:15px; font-weight:600; color:var(--ink); margin-bottom:2px}
+
+  /* ---- set up, and Running OBP? ---- */
+  .obp-box{background:var(--masthead); padding:24px 22px 26px; border:1px solid var(--rule)}
+  .obp-box h3{font-family:var(--sans); font-size:18px; font-weight:600; letter-spacing:-.01em; margin:0 0 12px; display:flex; align-items:center; gap:10px; color:#fff}
+  .obp-box p{font-size:15.5px; line-height:1.55; color:#D5DCE3; margin:0; max-width:68ch}
+  .obp-box p + p{margin-top:14px}
+  .obp-box a{color:#fff}
+  .logo-mark{width:20px; height:20px; border-radius:50%; flex:none}
+  .obp-dot{width:12px; height:12px; border-radius:50%; background:var(--obp); flex:none}
+
+  /* ---- contact ---- */
+  .contact{background:var(--accent-soft); border:1px solid var(--rule); padding:26px 24px}
+  .contact p{margin:0 0 14px; font-size:16px; color:var(--ink-2); max-width:58ch}
+  .contact .mailto{margin:18px 0 0; font-family:var(--mono); font-size:15px}
+
+  footer{margin-top:64px; border-top:1px solid var(--rule-strong); padding-top:22px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px 22px; font-family:var(--mono); font-size:12px; color:var(--muted); margin:0}
+
+  @page { size: A4; margin: 14mm 12mm; }
+  @media print {
+    :root{ color-scheme: light; }
+    *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body{ background:#fff; font-size:10.5pt; }
+    .page{ padding-block:18px 24px; max-width:none; }
+    .masthead{ padding-block:22px 26px; }
+    .mast-inner{ max-width:none; }
+    h1{ font-size:30pt; }
+    section{ margin-top:26px; }
+    .sv *{ animation:none !important; }
+    .sv .hl, .sv .row{ opacity:1; }
+    .looks, .obp-box, .contact, .flow, .fleet, .req tr, .points li{ break-inside:avoid; }
+    a{ text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-inner">
+    <img class="logo" alt="TESOBE" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAByCAYAAAB9RIfxAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyRpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNiAoTWFjaW50b3NoKSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDo1MjkwNDY3RDU5MzAxMUU5QkU4OThCQ0M0MUI2Q0QyQSIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDo1MjkwNDY3RTU5MzAxMUU5QkU4OThCQ0M0MUI2Q0QyQSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjUyOTA0NjdCNTkzMDExRTlCRTg5OEJDQzQxQjZDRDJBIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjUyOTA0NjdDNTkzMDExRTlCRTg5OEJDQzQxQjZDRDJBIi8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+3lrAvwAAHkxJREFUeNrsXQnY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">
+    <p class="eyebrow brand-line"><svg class="senti-mark" viewBox="-16 0 110 118" aria-hidden="true"><g fill="#49B5D2"><g transform="rotate(25 48 21)"><rect x="46" y="9" width="4" height="12"/><circle cx="48" cy="7" r="6"/></g><g transform="rotate(145 48 64)"><rect x="46" y="9" width="4" height="12"/><circle cx="48" cy="7" r="6"/></g><g transform="rotate(265 48 64)"><rect x="46" y="9" width="4" height="12"/><circle cx="48" cy="7" r="6"/></g><path fill-rule="evenodd" d="M48 19.5a44.5 44.5 0 1 0 0.01 0Zm0 5a39.5 39.5 0 1 1 -0.01 0Z"/><path fill-rule="evenodd" d="M27 62a21 21 0 1 0 42 0a21 21 0 1 0 -42 0ZM43.5 58a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0 -19 0Z"/><circle cx="49.5" cy="54.5" r="3"/></g></svg>TESOBE Senti</p>
+    <h1>Senti watches your APIs, Apps, Services and Pages and suggests security and performance fixes.</h1>
+    <p class="lede">TESOBE Senti is a semi-proactive AI agent that runs beside development, staging and production systems. It combines what the running system is doing (<strong>logs</strong>, <strong>metrics</strong>, <strong>telemetry</strong>) with the <strong>source code</strong> behind it, finds the bugs, slowdowns and security holes that matter most, and proposes, tracks and rescans code fixes.</p>
+
+    <figure class="watch">
+      <svg class="sv" viewBox="0 0 760 430" role="group" aria-label="Senti looks at your source code, logs, metrics and telemetry, thinks about what it found, and suggests the few fixes that matter most.">
+        <defs>
+          <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="138.1" y1="262.2" x2="104" y2="91">
+            <stop offset="0" stop-color="#4FC4F4" stop-opacity=".5"/><stop offset="1" stop-color="#4FC4F4" stop-opacity=".06"/>
+          </linearGradient>
+          <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="171.4" y1="265.2" x2="288" y2="91">
+            <stop offset="0" stop-color="#4FC4F4" stop-opacity=".5"/><stop offset="1" stop-color="#4FC4F4" stop-opacity=".06"/>
+          </linearGradient>
+          <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="191" y1="278.4" x2="472" y2="91">
+            <stop offset="0" stop-color="#4FC4F4" stop-opacity=".5"/><stop offset="1" stop-color="#4FC4F4" stop-opacity=".06"/>
+          </linearGradient>
+          <linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="203.6" y1="298.5" x2="656" y2="91">
+            <stop offset="0" stop-color="#4FC4F4" stop-opacity=".5"/><stop offset="1" stop-color="#4FC4F4" stop-opacity=".06"/>
+          </linearGradient>
+          <clipPath id="c1"><rect x="16" y="16" width="176" height="150" rx="6"/></clipPath>
+          <clipPath id="c2"><rect x="200" y="16" width="176" height="150" rx="6"/></clipPath>
+          <clipPath id="c3"><rect x="384" y="16" width="176" height="150" rx="6"/></clipPath>
+          <clipPath id="c4"><rect x="568" y="16" width="176" height="150" rx="6"/></clipPath>
+        </defs>
+
+        <!-- beams from the aerial that points at each panel, over the whole panel -->
+        <polygon id="beam1" class="beam anim" points="16,16 192,16 192,166 138.1,262.2 16,166" fill="url(#g1)"/>
+        <polygon id="beam2" class="beam anim" points="171.4,265.2 200,16 376,16 376,166" fill="url(#g2)"/>
+        <polygon id="beam3" class="beam anim" points="191,278.4 384,16 560,16 560,166" fill="url(#g3)"/>
+        <polygon id="beam4" class="beam anim" points="203.6,298.5 568,16 744,16 744,166" fill="url(#g4)"/>
+
+        <!-- panel 1: source code -->
+        <g class="panel" data-look="1" tabindex="0" role="button" aria-label="Source code: how Senti reads it">
+          <rect x="16" y="16" width="176" height="150" rx="6" fill="#141926" stroke="#2E3650"/>
+          <text x="28" y="36" class="mono" font-size="10" letter-spacing="1.2" fill="#AEB6C0">SOURCE CODE</text>
+          <g clip-path="url(#c1)">
+            <rect id="scan1" class="scan anim" x="16" y="45" width="176" height="13" fill="#4FC4F4" fill-opacity=".14"/>
+            <g id="hl1" class="hl anim">
+              <rect x="20" y="115" width="168" height="29" rx="3" fill="#F5B54A" fill-opacity=".2"/>
+              <rect x="20" y="115" width="3" height="29" fill="#F5B54A"/>
+              <text x="180" y="159" text-anchor="end" class="mono" font-size="9.5" fill="#F5B54A">no role check</text>
+            </g>
+            <g class="mono" font-size="9.5">
+              <g fill="#5A6478">
+                <text x="26" y="56">12</text><text x="26" y="70">13</text><text x="26" y="84">14</text><text x="26" y="98">15</text>
+                <text x="26" y="112">16</text><text x="26" y="126">17</text><text x="26" y="140">18</text>
+              </g>
+              <text x="44" y="56" fill="#C9D1D9"><tspan fill="#6FD3F8">def</tspan> account(id) =</text>
+              <text x="44" y="70" fill="#C9D1D9">  authorise(user)</text>
+              <text x="44" y="84" fill="#C9D1D9">  accounts.<tspan fill="#77CC8B">byId</tspan>(id)</text>
+              <text x="44" y="98" fill="#C9D1D9">  Ok()</text>
+              <text x="44" y="112" fill="#5A6478">// consents</text>
+              <text x="44" y="126" fill="#C9D1D9"><tspan fill="#6FD3F8">def</tspan> deleteConsent(id)</text>
+              <text x="44" y="140" fill="#C9D1D9">  consents.<tspan fill="#77CC8B">delete</tspan>(id)</text>
+            </g>
+          </g>
+          <rect id="ring1" class="ring anim" x="16" y="16" width="176" height="150" rx="6" fill="none" stroke="#4FC4F4" stroke-width="2"/>
+        </g>
+
+        <!-- panel 2: logs -->
+        <g class="panel" data-look="2" tabindex="0" role="button" aria-label="Logs: how Senti reads it">
+          <rect x="200" y="16" width="176" height="150" rx="6" fill="#141926" stroke="#2E3650"/>
+          <text x="212" y="36" class="mono" font-size="10" letter-spacing="1.2" fill="#AEB6C0">LOGS</text>
+          <g clip-path="url(#c2)">
+            <rect id="scan2" class="scan anim" x="200" y="45" width="176" height="13" fill="#4FC4F4" fill-opacity=".14"/>
+            <g id="hl2" class="hl anim">
+              <rect x="204" y="74" width="168" height="13" rx="2" fill="#F2766B" fill-opacity=".2"/>
+              <rect x="204" y="102" width="168" height="13" rx="2" fill="#F2766B" fill-opacity=".2"/>
+              <rect x="204" y="130" width="168" height="13" rx="2" fill="#F2766B" fill-opacity=".2"/>
+              <text x="364" y="159" text-anchor="end" class="mono" font-size="9.5" fill="#F2766B">×1,240 an hour</text>
+            </g>
+            <g class="mono" font-size="9.5" fill="#C9D1D9">
+              <text x="210" y="56"><tspan fill="#5A6478">INFO </tspan> GET /banks 200</text>
+              <text x="210" y="70"><tspan fill="#5A6478">INFO </tspan> GET /accounts 200</text>
+              <text x="210" y="84"><tspan fill="#F2766B">ERROR</tspan> redis timeout</text>
+              <text x="210" y="98"><tspan fill="#5A6478">INFO </tspan> POST /consents</text>
+              <text x="210" y="112"><tspan fill="#F2766B">ERROR</tspan> redis timeout</text>
+              <text x="210" y="126"><tspan fill="#F5B54A">WARN </tspan> retry redis 2/3</text>
+              <text x="210" y="140"><tspan fill="#F2766B">ERROR</tspan> redis timeout</text>
+            </g>
+          </g>
+          <rect id="ring2" class="ring anim" x="200" y="16" width="176" height="150" rx="6" fill="none" stroke="#4FC4F4" stroke-width="2"/>
+        </g>
+
+        <!-- panel 3: metrics -->
+        <g class="panel" data-look="3" tabindex="0" role="button" aria-label="Metrics: how Senti reads it">
+          <rect x="384" y="16" width="176" height="150" rx="6" fill="#141926" stroke="#2E3650"/>
+          <text x="396" y="36" class="mono" font-size="10" letter-spacing="1.2" fill="#AEB6C0">METRICS</text>
+          <g clip-path="url(#c3)">
+            <g stroke="#2A3142" stroke-width="1">
+              <line x1="396" y1="68" x2="548" y2="68"/><line x1="396" y1="96" x2="548" y2="96"/><line x1="396" y1="124" x2="548" y2="124"/>
+            </g>
+            <g fill="#2E3A52">
+              <rect x="398" y="134" width="9" height="8"/><rect x="411" y="131" width="9" height="11"/><rect x="424" y="133" width="9" height="9"/>
+              <rect x="437" y="129" width="9" height="13"/><rect x="450" y="132" width="9" height="10"/><rect x="463" y="128" width="9" height="14"/>
+              <rect x="476" y="130" width="9" height="12"/><rect x="489" y="127" width="9" height="15"/><rect x="502" y="129" width="9" height="13"/>
+              <rect x="515" y="126" width="9" height="16"/><rect x="528" y="125" width="9" height="17"/>
+            </g>
+            <polyline points="402,116 415,114 428,117 441,113 454,115 467,112 480,109 493,103 506,92 519,76 532,60" fill="none" stroke="#6FD3F8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <text x="396" y="56" class="mono" font-size="9" fill="#5A6478">p95 response ms</text>
+            <g id="scan3" class="scan anim">
+              <line x1="400" y1="44" x2="400" y2="144" stroke="#4FC4F4" stroke-width="1.5" stroke-opacity=".7"/>
+            </g>
+            <g id="hl3" class="hl anim">
+              <circle class="pulse" cx="532" cy="60" r="7" fill="none" stroke="#F5B54A" stroke-width="2"/>
+              <circle cx="532" cy="60" r="3.5" fill="#F5B54A"/>
+              <text x="548" y="159" text-anchor="end" class="mono" font-size="9.5" fill="#F5B54A">3× slower</text>
+            </g>
+          </g>
+          <rect id="ring3" class="ring anim" x="384" y="16" width="176" height="150" rx="6" fill="none" stroke="#4FC4F4" stroke-width="2"/>
+        </g>
+
+        <!-- panel 4: telemetry -->
+        <g class="panel" data-look="4" tabindex="0" role="button" aria-label="Telemetry: how Senti reads it">
+          <rect x="568" y="16" width="176" height="150" rx="6" fill="#141926" stroke="#2E3650"/>
+          <text x="580" y="36" class="mono" font-size="10" letter-spacing="1.2" fill="#AEB6C0">TELEMETRY</text>
+          <g clip-path="url(#c4)">
+            <rect id="scan4" class="scan anim" x="568" y="45" width="176" height="20" fill="#4FC4F4" fill-opacity=".12"/>
+            <g class="mono" font-size="9.5" fill="#C9D1D9">
+              <text x="580" y="56">redis conns</text><text x="732" y="56" text-anchor="end">48/50</text>
+              <text x="580" y="82">CPU</text><text x="732" y="82" text-anchor="end">38%</text>
+              <text x="580" y="108">RAM</text><text x="732" y="108" text-anchor="end">6.1 / 8 GB</text>
+              <text x="580" y="134">disk</text><text x="732" y="134" text-anchor="end">54%</text>
+            </g>
+            <g fill="#2A3142">
+              <rect x="580" y="61" width="152" height="5" rx="2.5"/><rect x="580" y="87" width="152" height="5" rx="2.5"/>
+              <rect x="580" y="113" width="152" height="5" rx="2.5"/><rect x="580" y="139" width="152" height="5" rx="2.5"/>
+            </g>
+            <g fill="#6FD3F8">
+              <rect x="580" y="61" width="146" height="5" rx="2.5"/><rect x="580" y="87" width="58" height="5" rx="2.5"/>
+              <rect x="580" y="113" width="116" height="5" rx="2.5"/><rect x="580" y="139" width="82" height="5" rx="2.5"/>
+            </g>
+            <g id="hl4" class="hl anim">
+              <rect x="572" y="46" width="168" height="23" rx="3" fill="#F2766B" fill-opacity=".16"/>
+              <rect x="580" y="61" width="146" height="5" rx="2.5" fill="#F2766B"/>
+              <text x="732" y="159" text-anchor="end" class="mono" font-size="9.5" fill="#F2766B">conns maxed</text>
+            </g>
+          </g>
+          <rect id="ring4" class="ring anim" x="568" y="16" width="176" height="150" rx="6" fill="none" stroke="#4FC4F4" stroke-width="2"/>
+        </g>
+
+        <!-- Senti -->
+        <g>
+          <!-- the outer ring and four aerials fanned over it, one aimed at each panel; Senti looks through the aerial for each panel -->
+          <g>
+          <g transform="rotate(-12 150 318)"><line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="261" r="4.5" fill="#4FC4F4"/><circle id="k1" class="knob anim" cx="150" cy="261" r="4.5" fill="#77CC8B"/></g>
+          <g transform="rotate(22 150 318)"><line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="261" r="4.5" fill="#4FC4F4"/><circle id="k2" class="knob anim" cx="150" cy="261" r="4.5" fill="#77CC8B"/></g>
+          <g transform="rotate(46 150 318)"><line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="261" r="4.5" fill="#4FC4F4"/><circle id="k3" class="knob anim" cx="150" cy="261" r="4.5" fill="#77CC8B"/></g>
+          <g transform="rotate(70 150 318)"><line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="261" r="4.5" fill="#4FC4F4"/><circle id="k4" class="knob anim" cx="150" cy="261" r="4.5" fill="#77CC8B"/></g>
+          <circle cx="150" cy="318" r="42" fill="#232A3D" stroke="#4FC4F4" stroke-width="3"/>
+          </g>
+          <g class="lid anim">
+            <circle cx="150" cy="316" r="21" fill="#E9EDF0"/>
+            <g class="pupil anim">
+              <circle cx="150" cy="316" r="9.5" fill="#1B2032"/>
+              <circle cx="146.5" cy="312.5" r="3" fill="#FFFFFF"/>
+            </g>
+            <g class="think anim" fill="#1B2032">
+              <circle cx="141" cy="317" r="3"/><circle cx="150" cy="317" r="3"/><circle cx="159" cy="317" r="3"/>
+            </g>
+          </g>
+          <text x="150" y="388" text-anchor="middle" class="sans" font-size="17" font-weight="600" fill="#FFFFFF">Senti</text>
+          <text x="150" y="407" text-anchor="middle" class="mono anim st1" font-size="10" fill="#AEB6C0">watching · 6h 40m</text>
+          <text x="150" y="407" text-anchor="middle" class="mono anim st2" font-size="10" fill="#F5B54A">thinking…</text>
+          <text x="150" y="407" text-anchor="middle" class="mono anim st3" font-size="10" fill="#77CC8B">reporting</text>
+        </g>
+
+        <!-- digest -->
+        <g class="digest">
+          <rect x="290" y="204" width="454" height="212" rx="6" fill="#232A3D" stroke="#2E3650"/>
+          <text id="dhead" x="310" y="231" class="mono" font-size="10.5" letter-spacing="1.2" fill="#AEB6C0">BRIEFING · BY PRIORITY</text>
+          <line x1="310" y1="243" x2="724" y2="243" stroke="#2E3650"/>
+          <g class="feedbox">
+            <text id="fl1" class="mono feed anim" font-size="10.5" x="310" y="272" fill="#F5B54A">SOURCE CODE</text>
+            <text id="fa1" class="mono feed anim" font-size="10.5" x="400" y="272" fill="#7F8895">reading routes and handlers…</text>
+            <text id="fb1" class="mono feed anim" font-size="10.5" x="400" y="272" fill="#D5DCE3">deleteConsent has no role check</text>
+            <text id="fl2" class="mono feed anim" font-size="10.5" x="310" y="296" fill="#F2766B">LOGS</text>
+            <text id="fa2" class="mono feed anim" font-size="10.5" x="400" y="296" fill="#7F8895">grouping similar errors…</text>
+            <text id="fb2" class="mono feed anim" font-size="10.5" x="400" y="296" fill="#D5DCE3">redis timeout ×1,240 an hour, 4× yesterday</text>
+            <text id="fl3" class="mono feed anim" font-size="10.5" x="310" y="320" fill="#F5B54A">METRICS</text>
+            <text id="fa3" class="mono feed anim" font-size="10.5" x="400" y="320" fill="#7F8895">comparing with earlier hours…</text>
+            <text id="fb3" class="mono feed anim" font-size="10.5" x="400" y="320" fill="#D5DCE3">GET /accounts p95 3× slower since 14:00</text>
+            <text id="fl4" class="mono feed anim" font-size="10.5" x="310" y="344" fill="#F2766B">TELEMETRY</text>
+            <text id="fa4" class="mono feed anim" font-size="10.5" x="400" y="344" fill="#7F8895">checking resources…</text>
+            <text id="fb4" class="mono feed anim" font-size="10.5" x="400" y="344" fill="#D5DCE3">redis connections at 48 of 50</text>
+            <text id="ft1" class="mono feed anim" font-size="10.5" x="310" y="378" fill="#F5B54A">THINKING</text>
+            <text id="ft2" class="mono feed anim" font-size="10.5" x="400" y="378" fill="#D5DCE3">logs + telemetry: same cause, the Redis pool</text>
+            <text id="ft3" class="mono feed anim" font-size="10.5" x="400" y="396" fill="#D5DCE3">ranking 3 fixes by impact…</text>
+          </g>
+          <g id="info1" class="info">
+            <text x="310" y="231" class="mono" font-size="10.5" letter-spacing="1.2" fill="#F5B54A">HOW SENTI READS SOURCE CODE</text>
+            <text x="310" y="272" class="body" font-size="16" font-weight="700" fill="#FFFFFF">The exact commit each server is running</text>
+            <text x="310" y="298" class="body" font-size="13.5" fill="#D5DCE3">In a large code base, Senti starts scanning publicly available</text>
+            <text x="310" y="317" class="body" font-size="13.5" fill="#D5DCE3">endpoints and pages, then everything behind a login. It</text>
+            <text x="310" y="336" class="body" font-size="13.5" fill="#D5DCE3">follows each request from route to backend, looking for</text>
+            <text x="310" y="355" class="body" font-size="13.5" fill="#D5DCE3">missing role checks, SQL injection and leaked secrets, and</text>
+            <text x="310" y="374" class="body" font-size="13.5" fill="#D5DCE3">points to the file and line, with a suggested fix.</text>
+            <text x="310" y="400" class="mono" font-size="10" fill="#7F8895">Click the panel again, or here, to go back to the briefing</text>
+          </g>
+          <g id="info2" class="info">
+            <text x="310" y="231" class="mono" font-size="10.5" letter-spacing="1.2" fill="#F2766B">HOW SENTI READS LOGS</text>
+            <text x="310" y="272" class="body" font-size="16" font-weight="700" fill="#FFFFFF">Similar errors, one finding</text>
+            <text x="310" y="298" class="body" font-size="13.5" fill="#D5DCE3">Senti groups the log lines that describe the same problem,</text>
+            <text x="310" y="317" class="body" font-size="13.5" fill="#D5DCE3">even when the ids, numbers and emails in them differ. It</text>
+            <text x="310" y="336" class="body" font-size="13.5" fill="#D5DCE3">counts each problem over hours, compares today with yesterday,</text>
+            <text x="310" y="355" class="body" font-size="13.5" fill="#D5DCE3">and raises only what is new, growing or tied to a release.</text>
+            <text x="310" y="374" class="body" font-size="13.5" fill="#D5DCE3">No alert storms, just the problems worth fixing.</text>
+            <text x="310" y="400" class="mono" font-size="10" fill="#7F8895">Click the panel again, or here, to go back to the briefing</text>
+          </g>
+          <g id="info3" class="info">
+            <text x="310" y="231" class="mono" font-size="10.5" letter-spacing="1.2" fill="#F5B54A">HOW SENTI READS METRICS</text>
+            <text x="310" y="272" class="body" font-size="16" font-weight="700" fill="#FFFFFF">What is getting slower</text>
+            <text x="310" y="298" class="body" font-size="13.5" fill="#D5DCE3">Call counts and response time percentiles for every page and</text>
+            <text x="310" y="317" class="body" font-size="13.5" fill="#D5DCE3">endpoint. Senti compares the last hours with the hours and</text>
+            <text x="310" y="336" class="body" font-size="13.5" fill="#D5DCE3">days before, so a slow drift stands out long before your</text>
+            <text x="310" y="355" class="body" font-size="13.5" fill="#D5DCE3">users notice it, and links it to the query or code path</text>
+            <text x="310" y="374" class="body" font-size="13.5" fill="#D5DCE3">behind it.</text>
+            <text x="310" y="400" class="mono" font-size="10" fill="#7F8895">Click the panel again, or here, to go back to the briefing</text>
+          </g>
+          <g id="info4" class="info">
+            <text x="310" y="231" class="mono" font-size="10.5" letter-spacing="1.2" fill="#F2766B">HOW SENTI READS TELEMETRY</text>
+            <text x="310" y="272" class="body" font-size="16" font-weight="700" fill="#FFFFFF">The resource that ran out</text>
+            <text x="310" y="298" class="body" font-size="13.5" fill="#D5DCE3">CPU, memory, disk and connection pools for every server.</text>
+            <text x="310" y="317" class="body" font-size="13.5" fill="#D5DCE3">Senti lines these up with slow requests and bursts of errors,</text>
+            <text x="310" y="336" class="body" font-size="13.5" fill="#D5DCE3">so “Redis timeouts” becomes “Redis connections maxed out</text>
+            <text x="310" y="355" class="body" font-size="13.5" fill="#D5DCE3">at peak”, with the setting to change.</text>
+            <text x="310" y="400" class="mono" font-size="10" fill="#7F8895">Click the panel again, or here, to go back to the briefing</text>
+          </g>
+          <g id="row1" class="row anim">
+            <circle cx="322" cy="270" r="11" fill="#4FC4F4"/>
+            <text x="322" y="274.5" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#1B2032">1</text>
+            <text x="344" y="266" class="body" font-size="15" font-weight="700" fill="#FFFFFF">Add the missing role check to deleteConsent</text>
+            <text x="344" y="284" class="mono" font-size="10" fill="#AEB6C0"><tspan fill="#F5B54A">SOURCE</tspan> · reachable without a role</text>
+          </g>
+          <g id="row2" class="row anim">
+            <circle cx="322" cy="320" r="11" fill="#4FC4F4"/>
+            <text x="322" y="324.5" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#1B2032">2</text>
+            <text x="344" y="316" class="body" font-size="15" font-weight="700" fill="#FFFFFF">Fix the Redis timeouts</text>
+            <text x="344" y="334" class="mono" font-size="10" fill="#AEB6C0"><tspan fill="#F2766B">LOGS</tspan> · 1,240 timeouts an hour, 4× yesterday</text>
+          </g>
+          <g id="row2b" class="row anim">
+            <text x="344" y="348" class="mono" font-size="10" fill="#AEB6C0"><tspan fill="#F2766B">+ TELEMETRY</tspan> · cause: Redis connections maxed out at peak</text>
+          </g>
+          <g id="row3" class="row anim">
+            <circle cx="322" cy="384" r="11" fill="#4FC4F4"/>
+            <text x="322" y="388.5" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#1B2032">3</text>
+            <text x="344" y="380" class="body" font-size="15" font-weight="700" fill="#FFFFFF">Speed up the query behind GET /accounts</text>
+            <text x="344" y="398" class="mono" font-size="10" fill="#AEB6C0"><tspan fill="#F5B54A">METRICS</tspan> · p95 response time up 3× since 14:00</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Source code, logs, metrics and telemetry in. Most important issues out. Click a panel to see how Senti reads it.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="page">
+
+  <section id="looks">
+    <div class="sechead"><h2>What Senti looks at</h2></div>
+    <div class="looks">
+      <div class="look">
+        <p class="num">01</p>
+        <h3>Source code</h3>
+        <p>Reads the code behind every page and endpoint that can be reached, public ones first, looking for SQL injection, missing authorisation checks and similar problems. It reads the exact commit each server is running.</p>
+      </div>
+      <div class="look">
+        <p class="num">02</p>
+        <h3>Logs</h3>
+        <p>One record per event: a request, an error, a retry. Senti groups the lines that describe the same problem, even when their ids, numbers and emails differ, then counts each problem over time. A thousand timeouts become one finding, not a thousand alerts. Before a line is kept, sensitive values such as user names, emails, ids, tokens and account numbers are replaced by keyed hashes, so patterns still show but the values cannot be read back.</p>
+      </div>
+      <div class="look">
+        <p class="num">03</p>
+        <h3>Metrics</h3>
+        <p>Aggregates over time: call counts, and averages and percentiles of response times. Senti compares the last hours with the hours before, and notices what is getting slower before your users do.</p>
+      </div>
+      <div class="look">
+        <p class="num">04</p>
+        <h3>Telemetry</h3>
+        <p>System resources: CPU, memory, disk and connections. Senti correlates a slow page, a slow endpoint or a burst of errors with the resource that ran out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="does">
+    <div class="sechead"><h2>What it does</h2></div>
+    <ul class="points">
+      <li><b>Watches development and running systems</b>Every 2 minutes it reads error logs and metrics. It groups log lines that describe the same problem and compares each hour with the hours before, so new or growing problems stand out. This part uses no AI.</li>
+      <li><b>Finds causes</b>When something new has happened, the AI agent reads these figures and the source code of the exact version that is running. Each finding is scored by impact, confidence, effort and trend, with evidence, and shows the lines of code it is about.</li>
+      <li><b>Reviews code for security</b>Even where the logs show nothing, it reviews each reachable service for problems such as SQL injection and missing authorisation checks, including services it cannot watch running. It also reads SonarCloud's results for each service, splitting a monorepo's project between its apps by folder.</li>
+      <li><b>Checks cryptography</b>Every AI run knows what quantum computers will break, and suggests what to use instead where the code relies on it.</li>
+      <li><b>Highlights the most important</b>A web page and digest show the most important suggestions at a time. Senti learns from the team's ratings and dismissals.</li>
+      <li><b>Fixes, with a person in charge</b>On request, the agent edits the code in a separate working copy, runs the tests and stages the change. Fixes are prepared in the background, a few ahead, and wait for the developer to review, change the commit message and commit. The queue can be paused, reordered and snoozed. Where a change falls outside what the agent may edit, it writes a script for the developer to run. Creating issues and pull requests are natural extensions.</li>
+      <li><b>Builds features in small steps</b>Someone describes a feature in their own words. The agent plans it in small parts and builds one part, one commit, at a time through the same queue, each reviewed like a fix.</li>
+      <li><b>Works towards goals</b>The team sets medium and long term goals for each system. Every AI run is told them, and Senti suggests the next step towards each one.</li>
+      <li><b>Measures resilience</b>The Resilience score shows how well each service's code resists careless changes, commit by commit. Senti makes small careless edits in a throwaway copy and checks that the tests catch them, and adds test coverage, SonarCloud's measures, its own history and the cryptography in the code. Each issue it finds can become a goal or a feature.</li>
+      <li><b>Takes observations from people</b>Someone can give Senti an observation, such as an error on a page or a log file from one installation. The agent looks into it with the source code at once and raises a finding where there is something to fix. Findings, observations and features share one list, one set of numbers and the same buttons.</li>
+      <li><b>Follows the team's focus</b>For each service, the team says in its own words what Senti should look at first. Every AI run is told, and findings within the focus rank higher.</li>
+      <li><b>Scans container images</b>When a service's image changes, or once a day, Senti scans it with Trivy. It keeps the high and critical vulnerabilities that have a fix, for the base image and for the app's libraries.</li>
+      <li><b>Checks CI builds</b>It reads each service's GitHub Actions builds. When one fails, it queues the fix of the build first, by itself.</li>
+      <li><b>Works with other Sentis</b>Optionally, Senti tells other people's Sentis what it is working on, through an OBP-API's Signal channel, so two teams do not fix the same thing. People can ask another Senti about a finding, and see the question on the matching finding there.</li>
+      <li><b>Groups your changes into commits</b>For any service with a checkout, the Changes page lists the uncommitted files and the agent suggests how to split them into small, focused commits, each with a message. The developer edits the messages, moves files between groups, reads each file's diff beside the list, opens it in their editor, and stages and commits one group at a time, in any order. They can also discuss a group with the agent before committing it.</li>
+      <li><b>Keeps personal data out</b>Before a log line is kept, email addresses, ids, IP addresses, tokens, passwords, account and card numbers are replaced by a keyed hash. The same value has the same hash everywhere, so patterns still show, but the value cannot be read back.</li>
+    </ul>
+  </section>
+
+  <section id="how">
+    <div class="sechead"><h2>How it works</h2></div>
+    <p class="intro">Plain code collects the logs and numbers. The AI analyst reads them with your source code, only when something is new. A person decides on every change.</p>
+    <figure class="flow">
+      <svg viewBox="0 44 760 372" role="img" aria-label="How Senti works: the collector reads every instance of your services into a database; the AI analyst reads that and your source code, and writes a briefing; a developer reviews and commits every fix">
+        <defs><marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+        <g class="edge">
+          <path d="M220 100H280" marker-end="url(#flow-arrow)"/>
+          <path d="M480 100H530" marker-end="url(#flow-arrow)"/>
+          <path d="M630 136V164H380V192" marker-start="url(#flow-arrow)" marker-end="url(#flow-arrow)"/>
+          <path d="M280 228H220" marker-start="url(#flow-arrow)" marker-end="url(#flow-arrow)"/>
+          <path d="M480 228H530" marker-start="url(#flow-arrow)" marker-end="url(#flow-arrow)"/>
+          <path d="M380 264V320" marker-start="url(#flow-arrow)" marker-end="url(#flow-arrow)"/>
+          <path d="M280 356H220" marker-start="url(#flow-arrow)" marker-end="url(#flow-arrow)"/>
+          <path d="M120 320V264" marker-end="url(#flow-arrow)"/>
+        </g>
+        <text class="elabel" x="515" y="156" text-anchor="middle">figures in, findings out</text>
+        <text class="elabel" x="128" y="298">commits</text>
+
+        <rect class="box" x="20" y="64" width="200" height="72" rx="8"/>
+        <text class="name" x="120" y="88" text-anchor="middle">Your services</text>
+        <text class="line" x="120" y="108" text-anchor="middle">every instance, local to live</text>
+        <text class="line" x="120" y="124" text-anchor="middle">read with read-only access</text>
+
+        <rect class="box" x="280" y="64" width="200" height="72" rx="8"/>
+        <text class="name" x="380" y="88" text-anchor="middle">Collector</text>
+        <text class="line" x="380" y="108" text-anchor="middle">plain code, no AI</text>
+        <text class="line" x="380" y="124" text-anchor="middle">logs, metrics, telemetry</text>
+
+        <rect class="box" x="530" y="64" width="200" height="72" rx="8"/>
+        <text class="name" x="630" y="88" text-anchor="middle">Database</text>
+        <text class="line" x="630" y="108" text-anchor="middle">on your own server</text>
+        <text class="line" x="630" y="124" text-anchor="middle">counts, trends, findings</text>
+
+        <rect class="box" x="20" y="192" width="200" height="72" rx="8"/>
+        <text class="name" x="120" y="216" text-anchor="middle">Your repositories</text>
+        <text class="line" x="120" y="236" text-anchor="middle">the commit each one runs</text>
+        <text class="line" x="120" y="252" text-anchor="middle">fixes are prepared here</text>
+
+        <rect class="box main" x="280" y="192" width="200" height="72" rx="8"/>
+        <text class="name" x="380" y="216" text-anchor="middle">Senti analyst</text>
+        <text class="line" x="380" y="236" text-anchor="middle">finds causes, reviews code,</text>
+        <text class="line" x="380" y="252" text-anchor="middle">proposes fixes; capped spend</text>
+
+        <rect class="box" x="530" y="192" width="200" height="72" rx="8"/>
+        <text class="name" x="630" y="216" text-anchor="middle">AI model</text>
+        <text class="line" x="630" y="236" text-anchor="middle">Claude, through your</text>
+        <text class="line" x="630" y="252" text-anchor="middle">own account</text>
+
+        <rect class="box" x="20" y="320" width="200" height="72" rx="8"/>
+        <text class="name" x="120" y="344" text-anchor="middle">Developer</text>
+        <text class="line" x="120" y="364" text-anchor="middle">rates suggestions,</text>
+        <text class="line" x="120" y="380" text-anchor="middle">reviews and commits</text>
+
+        <rect class="box" x="280" y="320" width="200" height="72" rx="8"/>
+        <text class="name" x="380" y="344" text-anchor="middle">Briefing</text>
+        <text class="line" x="380" y="364" text-anchor="middle">most important suggestions</text>
+        <text class="line" x="380" y="380" text-anchor="middle">Fix this, Commit, Dismiss</text>
+      </svg>
+    </figure>
+  </section>
+
+  <section id="fleet">
+    <div class="sechead"><h2>Every service, every instance</h2></div>
+    <p class="intro">Your system is rarely one thing. Senti watches all your services, each built from its own repository, and every instance of each one, from a developer's laptop to production.</p>
+    <div class="fleet">
+      <table>
+        <thead><tr><th>Service and repository</th><th>Local</th><th>Test</th><th>Staging</th><th>Production</th></tr></thead>
+        <tbody>
+          <tr><th>Accounts API<span>accounts-api</span></th><td>9c41e2a</td><td>9c41e2a</td><td>7d03b1f</td><td class="live">5e8a6c0</td></tr>
+          <tr><th>Customer app<span>customer-app</span></th><td>b17f0d9</td><td>a52c3e4</td><td>a52c3e4</td><td class="live">a52c3e4</td></tr>
+          <tr><th>Payments service<span>payments</span></th><td>e60d8b2</td><td>e60d8b2</td><td>e60d8b2</td><td class="live">c9f1a73</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="points">
+      <li><b>One Senti for all of it</b>Add as many services and instances as you run. Each is watched on its own and shown side by side</li>
+      <li><b>The code each instance runs</b>Every instance may run a different commit. Senti reads the exact one, so a finding points at the code that is really live there</li>
+      <li><b>Your names</b>Local, test, staging, pre-production, production: call your instances whatever your teams already call them</li>
+      <li><b>Learns per kind of code</b>What you accept or dismiss shapes the suggestions for every service of the same kind</li>
+    </ul>
+  </section>
+
+  <section id="setup">
+    <div class="sechead"><h2>One Senti, set up for your system</h2></div>
+    <p class="intro">We set Senti up with you, on your own infrastructure, around the system you already run. Nothing in your services needs to change.</p>
+    <ul class="points">
+      <li><b>Your services</b>Each API, app, site and service you want watched, and the repository each is built from</li>
+      <li><b>Your environments</b>Every instance, from a developer's laptop through test and staging to production, by the names your teams use</li>
+      <li><b>Your logs and metrics</b>Read from where you already keep them, such as Prometheus and Loki, with read-only credentials of its own</li>
+      <li><b>Your kind of code</b>Spring Boot, SvelteKit, Vue, Scala, Python, Rust, Go and more: what Senti should know about your languages and frameworks, how you build and test, and what matters most to you</li>
+    </ul>
+  </section>
+
+  <section id="requirements">
+    <div class="sechead"><h2>Requirements in a company environment</h2></div>
+    <div class="req">
+      <table>
+        <thead><tr><th scope="col">Area</th><th scope="col">What is needed</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Server</th><td>One Linux host or container with Python 3.11+, git and Claude Code. Data is kept in local SQLite files. Trivy, to scan container images (its vulnerability database takes a few GB).</td></tr>
+          <tr><th scope="row">Network</th><td>Outbound HTTPS to the watched systems (or their Prometheus and Loki), the identity provider and the AI model. Inbound only to the Senti web page.</td></tr>
+          <tr><th scope="row">Monitored system</th><td>Any service with its logs in Loki and its metrics in Prometheus. Configured for OBP: OBP-API's own log cache (Redis) and Telemetry, and its apps. Custom connectors are possible.</td></tr>
+          <tr><th scope="row">Access</th><td>Its own machine identity (OAuth2 client credentials from the company's OpenID Connect provider), with read-only Scopes. No user account. Read access to Prometheus and Loki. Read access to the GitHub Actions builds.</td></tr>
+          <tr><th scope="row">Source code</th><td>A checkout of the running code on the same host, read with git.</td></tr>
+          <tr><th scope="row">AI model</th><td>Claude Code with an Anthropic account or API key, or pointed at a model on the company's own servers through an Anthropic-compatible API.</td></tr>
+          <tr><th scope="row">Data to the model</th><td>Log patterns with samples, metrics and source code. Personal data and secrets in log samples are replaced by keyed hashes before they are stored, but the model provider must be approved for source code and log data. With a model on the company's own servers, nothing leaves them.</td></tr>
+          <tr><th scope="row">Cost control</th><td>A Claude Max plan, or a spending cap per run. Analysis runs only when something is new.</td></tr>
+          <tr><th scope="row">Isolation</th><td>Runs as its own operating system user. The agent may only run Senti's commands and read-only git, and write to its work folder. Each AI run is held to its own instance or service, and fixes are prepared in a separate working copy.</td></tr>
+          <tr><th scope="row">Web page</th><td>Runs on localhost, or behind the company's authenticating reverse proxy.</td></tr>
+          <tr><th scope="row">People</th><td>Someone to set up access to the logs and telemetry; developers who own the code and decide on fixes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="sechead"><h2>Status and limits</h2></div>
+    <ul class="points">
+      <li><b>In daily use</b>By TESOBE, on its own OBP-API instances and OBP apps.</li>
+      <li><b>Several services, several environments</b>One Senti can watch several services, each in several environments.</li>
+    </ul>
+  </section>
+
+  <section id="obp">
+    <div class="sechead"><h2>Running OBP?</h2></div>
+    <div class="obp-box">
+      <h3><span class="obp-dot" aria-hidden="true"></span>Senti configured for OBP</h3>
+      <p>Senti comes ready for the Open Bank Project: OBP-API and its apps, API Explorer, API Manager, the Portal, Cohort, Conformator, OBP-OIDC, Opey II, OBP-MCP and OBP-Stripe. Point it at your OBP-API and it finds the apps by itself, and it already knows OBP's Roles, connectors and history.</p>
+      <p><a href="https://obp-api-product.tesobe.com/senti.html">More about Senti configured for OBP</a></p>
+    </div>
+  </section>
+
+  <section id="talk">
+    <div class="sechead"><h2>Talk to us</h2></div>
+    <div class="contact">
+      <p>Tell us what you would like Senti to watch - an API, an app, a website or a service - and what it runs on.</p>
+      <p class="mailto"><a href="https://www.tesobe.com/#contact">Contact TESOBE</a></p>
+      <p>Source: <a href="https://github.com/TESOBE/Senti">github.com/TESOBE/Senti</a> (AGPL-3.0)</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="stats">
+      <span><a href="https://www.tesobe.com">TESOBE GmbH</a> · Innovating in Berlin since 2004</span>
+      <span><a href="https://www.openbankproject.com">Open Bank Project</a> since 2010</span>
+    </p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var sv = document.querySelector('.sv');
+  if (!sv) return;
+  var cur = 0;
+  function show(n){
+    sv.classList.remove('focus','f1','f2','f3','f4');
+    if (n && n !== cur){ sv.classList.add('focus','f'+n); cur = n; }
+    else { cur = 0; }
+  }
+  sv.querySelectorAll('.panel').forEach(function(p){
+    var n = +p.getAttribute('data-look');
+    p.addEventListener('click', function(){ show(n); });
+    p.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); show(n); }
+    });
+  });
+  sv.querySelector('.digest').addEventListener('click', function(){ if (cur) show(0); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && cur) show(0); });
+})();
+</script>
+</body>
+</html>
