@@ -233,15 +233,15 @@
     67%,96%{transform:translate(9px,3px)}
     100%{transform:translate(0,0)}
   }
-  /* the ring: at rest it leans 25 degrees, as in the logo; it turns clockwise to point green at source code, blue at logs, red at metrics and green at telemetry, spins once while Senti thinks, then points blue at the briefing */
+  /* the ring: at rest it leans 25 degrees, as in the logo; it turns clockwise to point green at source code, blue at logs and red at metrics, then red turns a little further to telemetry, since both measure how the running system behaves; it spins once while Senti thinks, then points blue at the briefing */
   .sv .halo{transform-box:view-box; transform-origin:150px 318px; transform:rotate(25deg); animation-name:halo; transition:transform .35s ease-out}
   @keyframes halo{
     0%{transform:rotate(25deg)}
     2%,13%{transform:rotate(-11deg)}
     15%,26%{transform:rotate(151deg)}
     28%,39%{transform:rotate(295deg)}
-    41%,53%{transform:rotate(426deg)}
-    65%{transform:rotate(786deg)}
+    41%,53%{transform:rotate(306deg)}
+    65%{transform:rotate(666deg)}
     67%,96%{transform:rotate(948deg)}
     100%{transform:rotate(1105deg)}
   }
@@ -317,7 +317,7 @@
   .sv.f1 .halo{transform:rotate(-11deg)}
   .sv.f2 .halo{transform:rotate(151deg)}
   .sv.f3 .halo{transform:rotate(295deg)}
-  .sv.f4 .halo{transform:rotate(426deg)}
+  .sv.f4 .halo{transform:rotate(306deg)}
 
   @media (prefers-reduced-motion: reduce){
     .sv *{animation:none !important}
@@ -422,14 +422,14 @@
           <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="139.1" y1="262" x2="104" y2="91">
             <stop offset="0" stop-color="#77CC8B" stop-opacity=".5"/><stop offset="1" stop-color="#77CC8B" stop-opacity=".06"/>
           </linearGradient>
-          <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="179.4" y1="269.1" x2="288" y2="91">
+          <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="181.9" y1="264.9" x2="288" y2="91">
             <stop offset="0" stop-color="#5B8DEF" stop-opacity=".5"/><stop offset="1" stop-color="#5B8DEF" stop-opacity=".06"/>
           </linearGradient>
-          <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="196.7" y1="285.3" x2="472" y2="91">
+          <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="194.2" y1="287" x2="472" y2="91">
             <stop offset="0" stop-color="#F2766B" stop-opacity=".5"/><stop offset="1" stop-color="#F2766B" stop-opacity=".06"/>
           </linearGradient>
-          <linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="202.1" y1="294.8" x2="656" y2="91">
-            <stop offset="0" stop-color="#77CC8B" stop-opacity=".5"/><stop offset="1" stop-color="#77CC8B" stop-opacity=".06"/>
+          <linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="199.3" y1="296" x2="656" y2="91">
+            <stop offset="0" stop-color="#F2766B" stop-opacity=".5"/><stop offset="1" stop-color="#F2766B" stop-opacity=".06"/>
           </linearGradient>
           <clipPath id="c1"><rect x="16" y="16" width="176" height="150" rx="6"/></clipPath>
           <clipPath id="c2"><rect x="200" y="16" width="176" height="150" rx="6"/></clipPath>
@@ -439,9 +439,9 @@
 
         <!-- beams from the aerial that points at each panel, over the whole panel -->
         <polygon id="beam1" class="beam anim" points="16,16 192,16 192,166 139.1,262 16,166" fill="url(#g1)"/>
-        <polygon id="beam2" class="beam anim" points="179.4,269.1 200,16 376,16 376,166" fill="url(#g2)"/>
-        <polygon id="beam3" class="beam anim" points="196.7,285.3 384,16 560,16 560,166" fill="url(#g3)"/>
-        <polygon id="beam4" class="beam anim" points="202.1,294.8 568,16 744,16 744,166" fill="url(#g4)"/>
+        <polygon id="beam2" class="beam anim" points="181.9,264.9 200,16 376,16 376,166" fill="url(#g2)"/>
+        <polygon id="beam3" class="beam anim" points="194.2,287 384,16 560,16 560,166" fill="url(#g3)"/>
+        <polygon id="beam4" class="beam anim" points="199.3,296 568,16 744,16 744,166" fill="url(#g4)"/>
 
         <!-- panel 1: source code -->
         <g class="panel" data-look="1" tabindex="0" role="button" aria-label="Source code: how Senti reads it">
@@ -550,16 +550,16 @@
               <text x="732" y="159" text-anchor="end" class="mono" font-size="9.5" fill="#F2766B">conns maxed</text>
             </g>
           </g>
-          <rect id="ring4" class="ring anim" x="568" y="16" width="176" height="150" rx="6" fill="none" stroke="#77CC8B" stroke-width="2"/>
+          <rect id="ring4" class="ring anim" x="568" y="16" width="176" height="150" rx="6" fill="none" stroke="#F2766B" stroke-width="2"/>
         </g>
 
         <!-- Senti -->
         <g>
-          <!-- the outer ring and its three aerials, 120 degrees apart, as in the logo: green, red and blue; the ring turns clockwise so green points at source code, blue at logs, red at metrics and green again at telemetry -->
+          <!-- the outer ring and its three aerials, 120 degrees apart, as in the logo: green, red and blue, of slightly different lengths, for source code, logs, and metrics with telemetry; the ring turns clockwise so each points at its panels -->
           <g class="halo anim">
           <line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="261" r="4.5" fill="#77CC8B"/>
-          <g transform="rotate(120 150 318)"><line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="261" r="4.5" fill="#F2766B"/></g>
-          <g transform="rotate(240 150 318)"><line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="261" r="4.5" fill="#5B8DEF"/></g>
+          <g transform="rotate(120 150 318)"><line x1="150" y1="276" x2="150" y2="267" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="264" r="4.5" fill="#F2766B"/></g>
+          <g transform="rotate(240 150 318)"><line x1="150" y1="276" x2="150" y2="259" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="256" r="4.5" fill="#5B8DEF"/></g>
           <circle cx="150" cy="318" r="42" fill="#232A3D" stroke="#4FC4F4" stroke-width="3"/>
           </g>
           <g class="lid anim">
@@ -572,10 +572,10 @@
               <circle cx="141" cy="317" r="3"/><circle cx="150" cy="317" r="3"/><circle cx="159" cy="317" r="3"/>
             </g>
           </g>
-          <text x="150" y="388" text-anchor="middle" class="sans" font-size="17" font-weight="600" fill="#FFFFFF">Senti</text>
-          <text x="150" y="407" text-anchor="middle" class="mono anim st1" font-size="10" fill="#AEB6C0">watching · 6h 40m</text>
-          <text x="150" y="407" text-anchor="middle" class="mono anim st2" font-size="10" fill="#F5B54A">thinking…</text>
-          <text x="150" y="407" text-anchor="middle" class="mono anim st3" font-size="10" fill="#77CC8B">reporting</text>
+          <text x="150" y="398" text-anchor="middle" class="sans" font-size="17" font-weight="600" fill="#FFFFFF">Senti</text>
+          <text x="150" y="416" text-anchor="middle" class="mono anim st1" font-size="10" fill="#AEB6C0">watching · 6h 40m</text>
+          <text x="150" y="416" text-anchor="middle" class="mono anim st2" font-size="10" fill="#F5B54A">thinking…</text>
+          <text x="150" y="416" text-anchor="middle" class="mono anim st3" font-size="10" fill="#77CC8B">reporting</text>
         </g>
 
         <!-- digest -->
