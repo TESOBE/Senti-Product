@@ -247,6 +247,13 @@
   }
   @keyframes pupil{0%,53.5%{opacity:1} 54%,65%{opacity:0} 65.5%,100%{opacity:1}}
   .sv .think{animation-name:think}
+  /* while Senti thinks, the lights on its three aerials flash in turn: green, blue, red */
+  .sv .flash{opacity:0; animation-name:think}
+  .sv .flash circle{animation:flash .9s ease-in-out infinite}
+  .sv .flash .fl-blue{animation-delay:.3s}
+  .sv .flash .fl-red{animation-delay:.6s}
+  @keyframes flash{0%,100%{opacity:0} 30%{opacity:1} 60%{opacity:0}}
+  .sv.focus .flash{opacity:0}
   @keyframes think{0%,53.5%{opacity:0} 54%,65%{opacity:1} 65.5%,100%{opacity:0}}
   .sv .think circle{transform-box:fill-box; transform-origin:center; animation:dot 1.1s ease-in-out infinite}
   .sv .think circle:nth-child(2){animation-delay:.18s}
@@ -557,9 +564,9 @@
         <g>
           <!-- the outer ring and its three aerials, 120 degrees apart, as in the logo: green, red and blue, of slightly different lengths, for source code, logs, and metrics with telemetry; the ring turns clockwise so each points at its panels -->
           <g class="halo anim">
-          <line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="261" r="4.5" fill="#77CC8B"/>
-          <g transform="rotate(120 150 318)"><line x1="150" y1="276" x2="150" y2="267" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="264" r="4.5" fill="#F2766B"/></g>
-          <g transform="rotate(240 150 318)"><line x1="150" y1="276" x2="150" y2="259" stroke="#4FC4F4" stroke-width="2"/><circle cx="150" cy="256" r="4.5" fill="#5B8DEF"/></g>
+          <line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><g class="flash anim"><circle class="fl-green" cx="150" cy="261" r="9" fill="#77CC8B" fill-opacity=".45"/></g><circle cx="150" cy="261" r="4.5" fill="#77CC8B"/>
+          <g transform="rotate(120 150 318)"><line x1="150" y1="276" x2="150" y2="267" stroke="#4FC4F4" stroke-width="2"/><g class="flash anim"><circle class="fl-red" cx="150" cy="264" r="9" fill="#F2766B" fill-opacity=".45"/></g><circle cx="150" cy="264" r="4.5" fill="#F2766B"/></g>
+          <g transform="rotate(240 150 318)"><line x1="150" y1="276" x2="150" y2="259" stroke="#4FC4F4" stroke-width="2"/><g class="flash anim"><circle class="fl-blue" cx="150" cy="256" r="9" fill="#5B8DEF" fill-opacity=".45"/></g><circle cx="150" cy="256" r="4.5" fill="#5B8DEF"/></g>
           <circle cx="150" cy="318" r="42" fill="#232A3D" stroke="#4FC4F4" stroke-width="3"/>
           </g>
           <g class="lid anim">
