@@ -394,6 +394,24 @@
   .contact{background:var(--accent-soft); border:1px solid var(--rule); padding:26px 24px}
   .contact p{margin:0 0 14px; font-size:16px; color:var(--ink-2); max-width:58ch}
   .contact .mailto{margin:18px 0 0; font-family:var(--mono); font-size:15px}
+  .contact{display:flex; align-items:center; gap:24px}
+  .contact-text{flex:1; min-width:0}
+  .waiting{width:132px; height:132px; flex:none}
+  @media (max-width:520px){ .waiting{width:96px; height:96px} }
+  .waiting .w-halo{transform-box:view-box; transform-origin:150px 318px; animation:w-sway 9s ease-in-out infinite}
+  @keyframes w-sway{0%,100%{transform:rotate(25deg)} 50%{transform:rotate(-15deg)}}
+  .waiting .w-pupil, .waiting .w-lid{transform-box:fill-box; transform-origin:center}
+  .waiting .w-pupil{animation:w-look 7s ease-in-out infinite; transition:transform .3s ease-out}
+  @keyframes w-look{0%,18%{transform:translate(0,0)} 24%,44%{transform:translate(-8px,2px)} 50%,70%{transform:translate(5px,-6px)} 76%,100%{transform:translate(0,0)}}
+  .waiting .w-lid{animation:w-blink 5s infinite}
+  @keyframes w-blink{0%,46%,50%,100%{transform:scaleY(1)} 48%{transform:scaleY(.08)}}
+  .waiting .w-glow{opacity:0; animation:w-glow 3s ease-in-out infinite}
+  .waiting .w-blue{animation-delay:1s}
+  .waiting .w-red{animation-delay:2s}
+  @keyframes w-glow{0%,100%{opacity:0} 20%{opacity:1} 40%{opacity:0}}
+  .contact:hover .w-pupil{animation:none; transform:translate(-8px,2px)}
+  .contact:hover .w-glow{animation:none; opacity:1}
+  @media (prefers-reduced-motion: reduce){ .waiting *{animation:none !important} }
 
   footer{margin-top:64px; border-top:1px solid var(--rule-strong); padding-top:22px}
   .stats{display:flex; flex-wrap:wrap; gap:8px 22px; font-family:var(--mono); font-size:12px; color:var(--muted); margin:0}
@@ -860,9 +878,24 @@
   <section id="talk">
     <div class="sechead"><h2>Talk to us</h2></div>
     <div class="contact">
+      <div class="contact-text">
       <p>Tell us what you would like Senti to watch - an API, an app, a website or a service - and what it runs on.</p>
       <p class="mailto"><a href="https://www.tesobe.com/#contact">Contact TESOBE</a></p>
       <p>Source: <a href="https://github.com/TESOBE/Senti">github.com/TESOBE/Senti</a> (AGPL-3.0)</p>
+      </div>
+      <!-- Senti waits for a message: the ring sways, the eye looks round and blinks, and the lights glow in turn; it looks at the text when the box is hovered -->
+      <svg class="waiting" viewBox="78 244 144 144" aria-hidden="true">
+        <g class="w-halo">
+          <line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><circle class="w-glow w-green" cx="150" cy="261" r="9" fill="#77CC8B" fill-opacity=".45"/><circle cx="150" cy="261" r="4.5" fill="#77CC8B"/>
+          <g transform="rotate(120 150 318)"><line x1="150" y1="276" x2="150" y2="267" stroke="#4FC4F4" stroke-width="2"/><circle class="w-glow w-red" cx="150" cy="264" r="9" fill="#F2766B" fill-opacity=".45"/><circle cx="150" cy="264" r="4.5" fill="#F2766B"/></g>
+          <g transform="rotate(240 150 318)"><line x1="150" y1="276" x2="150" y2="259" stroke="#4FC4F4" stroke-width="2"/><circle class="w-glow w-blue" cx="150" cy="256" r="9" fill="#5B8DEF" fill-opacity=".45"/><circle cx="150" cy="256" r="4.5" fill="#5B8DEF"/></g>
+          <circle cx="150" cy="318" r="42" fill="#232A3D" stroke="#4FC4F4" stroke-width="3"/>
+        </g>
+        <g class="w-lid">
+          <circle cx="150" cy="316" r="21" fill="#E9EDF0"/>
+          <g class="w-pupil"><circle cx="150" cy="316" r="9.5" fill="#1B2032"/><circle cx="146.5" cy="312.5" r="3" fill="#FFFFFF"/></g>
+        </g>
+      </svg>
     </div>
   </section>
 
