@@ -358,43 +358,38 @@
   .flow .edge path{fill:none; stroke:var(--muted); stroke-width:1.25}
   .flow .head{fill:var(--muted)}
   .flow .elabel{fill:var(--muted); font-family:var(--mono); font-size:11px}
-  /* ---- services and instances ---- */
-  .fleet{overflow-x:auto; border:1px solid var(--rule); background:var(--surface); margin:0 0 26px}
-  .fleet table{border-collapse:collapse; width:100%; min-width:560px}
-  .fleet th, .fleet td{padding:12px 14px; text-align:left; border-top:1px solid var(--rule); vertical-align:top}
-  .fleet thead th{border-top:0; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500}
-  .fleet tbody th{font-family:var(--sans); font-size:15px; font-weight:600; color:var(--ink)}
-  .fleet tbody th span{display:block; font-family:var(--mono); font-size:11.5px; font-weight:400; color:var(--muted); margin-top:3px}
-  .fleet td{font-family:var(--mono); font-size:13px; color:var(--ink-2)}
-  .fleet td.live{color:var(--accent); font-weight:500}
-  /* on a phone each service becomes a card, its instances two by two */
-  @media (max-width:600px){
-    .fleet{overflow:visible}
-    .fleet table{min-width:0}
-    .fleet thead{display:none}
-    .fleet tbody tr{display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--rule)}
-    .fleet tbody tr:first-child{border-top:0}
-    .fleet tbody th{grid-column:1 / -1; border-top:0; padding-bottom:4px}
-    .fleet td{border-top:0; padding-top:6px; padding-bottom:10px}
-    .fleet td::before{content:attr(data-env); display:block; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
-  }
-
-  /* ---- requirements ---- */
-  .req{overflow-x:auto; border:1px solid var(--rule); background:var(--surface)}
-  .req table{border-collapse:collapse; width:100%; min-width:520px}
-  .req th, .req td{padding:12px 14px; text-align:left; vertical-align:top; border-top:1px solid var(--rule); font-size:15px; line-height:1.5}
-  .req thead th{border-top:0; font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500}
-  .req tbody th{font-family:var(--sans); font-weight:600; color:var(--ink); white-space:nowrap; width:11em}
-  .req td{color:var(--ink-2)}
-  /* on a phone each requirement stacks: the heading above its text */
-  @media (max-width:600px){
-    .req{overflow:visible}
-    .req table{min-width:0}
-    .req thead{display:none}
-    .req tr, .req th, .req td{display:block}
-    .req tbody th{white-space:normal; width:auto; padding-bottom:2px}
-    .req tbody td{border-top:0; padding-top:2px}
-  }
+  /* ---- services and instances: a tidied copy of Senti's own home screen, in Senti's dark colours whatever the page's theme ---- */
+  .app{min-width:0; max-width:100%; margin:0 0 22px; border-radius:10px; overflow:hidden; background:#1B2236; color:#E9EDF0; border:1px solid #2E3850; box-shadow:0 12px 32px rgba(14,22,38,.18)}
+  .app-bar{display:flex; align-items:center; gap:10px; padding:10px 16px; background:#161C2D; border-bottom:1px solid #2E3850; font-family:var(--body); font-size:13px}
+  .app-bar .waiting{width:30px; height:30px}
+  .app-bar b{font-family:var(--sans); font-size:16px; font-weight:600; margin-right:auto}
+  .app-bar .nav{color:#8FD3EA; text-decoration:underline; text-underline-offset:3px}
+  .app-scroll{overflow-x:auto}
+  .app-grid{display:grid; grid-template-columns:112px max-content 1fr max-content; min-width:620px; font-size:13px}
+  .app-grid > div{padding:10px 10px; border-top:1px solid #2A3349; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .app-grid .h{border-top:0; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#8E9AAF; padding-bottom:4px}
+  .app-grid .svc{display:block; font-family:var(--mono); font-weight:600; font-size:13.5px}
+  .app-grid .svc span{display:block; font-weight:400; font-size:11px; color:#8E9AAF; margin-top:2px}
+  .app-grid .focus{grid-column:2 / -1; border-top:0; padding-top:0; color:#AEB7C2; font-size:12.5px}
+  .app-grid .focus i{font-style:normal; font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#8E9AAF; margin-right:6px}
+  .app-grid .chg{white-space:nowrap; color:#8FD3EA; text-decoration:underline; text-underline-offset:3px; font-size:12px}
+  .pill{display:inline-flex; align-items:center; gap:6px; padding:3px 8px; border:1px solid #33405A; border-radius:6px; background:#20283C; font-family:var(--body); white-space:nowrap}
+  .pill.sel{border-color:#49B5D2; box-shadow:0 0 0 1px #49B5D2 inset}
+  .pill small{font-size:10.5px; color:#8E9AAF}
+  .pill .d{width:8px; height:8px; border-radius:50%; background:#77CC8B; position:relative}
+  .pill .d.off{background:#F2A65A}
+  .pill .d.live::after{content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid #77CC8B; opacity:0; animation:pill-live 2.4s ease-out infinite}
+  @keyframes pill-live{0%{opacity:.8; transform:scale(.6)} 100%{opacity:0; transform:scale(1.6)}}
+  .pill .n{min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:#49B5D2; color:#10202A; font-size:11px; font-weight:700; display:inline-flex; align-items:center; justify-content:center}
+  .app-key{display:flex; flex-wrap:wrap; gap:6px 18px; padding:9px 16px; border-top:1px solid #2A3349; font-size:11.5px; color:#8E9AAF; font-family:var(--body)}
+  .app-key span{display:inline-flex; align-items:center; gap:6px}
+  @media (prefers-reduced-motion: reduce){ .pill .d.live::after{animation:none} }
+  @media (max-width:600px){ .app-bar .nav{display:none} }
+  /* setting up: Senti waits beside the list */
+  .setup{display:flex; gap:28px; align-items:center}
+  .setup .points{flex:1; margin:0}
+  .setup .waiting{width:150px; height:150px}
+  @media (max-width:640px){ .setup{flex-direction:column; align-items:flex-start} .setup .waiting{width:96px; height:96px} }
 
   /* ---- lists ---- */
   .points{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:16px 28px}
@@ -404,13 +399,7 @@
   .points b{display:block; font-family:var(--sans); font-size:15px; font-weight:600; color:var(--ink); margin-bottom:2px}
 
   /* ---- set up, and Running OBP? ---- */
-  .obp-box{background:var(--masthead); padding:24px 22px 26px; border:1px solid var(--rule)}
-  .obp-box h3{font-family:var(--sans); font-size:18px; font-weight:600; letter-spacing:-.01em; margin:0 0 12px; display:flex; align-items:center; gap:10px; color:#fff}
-  .obp-box p{font-size:15.5px; line-height:1.55; color:#D5DCE3; margin:0; max-width:68ch}
-  .obp-box p + p{margin-top:14px}
-  .obp-box a{color:#fff}
   .logo-mark{width:20px; height:20px; border-radius:50%; flex:none}
-  .obp-dot{width:12px; height:12px; border-radius:50%; background:var(--obp); flex:none}
 
   /* ---- contact ---- */
   .contact{background:var(--accent-soft); border:1px solid var(--rule); padding:26px 24px}
@@ -451,7 +440,7 @@
     section{ margin-top:26px; }
     .sv *{ animation:none !important; }
     .sv .hl, .sv .row{ opacity:1; }
-    .looks, .obp-box, .contact, .flow, .fleet, .req tr, .points li{ break-inside:avoid; }
+    .looks, .contact, .flow, .fleet, .points li{ break-inside:avoid; }
     a{ text-decoration:none; }
   }
 </style>
@@ -723,22 +712,22 @@
       <div class="look">
         <p class="num">01</p>
         <h3>Source code</h3>
-        <p>Reads the code behind every page and endpoint that can be reached, public ones first, looking for SQL injection, missing authorisation checks and similar problems. It reads the exact commit each server is running.</p>
+        <p>Senti reads the code behind each page and endpoint people can reach, starting with the public ones. It looks for security problems, such as a missing check on who may do something, or a way to slip commands into a database query. It reads the exact version of the code each server runs.</p>
       </div>
       <div class="look">
         <p class="num">02</p>
         <h3>Logs</h3>
-        <p>One record per event: a request, an error, a retry. Senti groups the lines that describe the same problem, even when their ids, numbers and emails differ, then counts each problem over time. A thousand timeouts become one finding, not a thousand alerts. Before a line is kept, sensitive values such as user names, emails, ids, tokens and account numbers are replaced by keyed hashes, so patterns still show but the values cannot be read back.</p>
+        <p>A log has a line for each thing that happens: a request, an error, a retry. Senti puts together the lines about the same problem, even when the details in them differ, and counts how often each problem happens. A thousand timeouts become one finding, not a thousand alerts. Before it keeps a line, Senti replaces personal and secret details, such as names, email addresses, tokens and account numbers, with codes that cannot be turned back into the originals. The patterns still show, but the details cannot be read.</p>
       </div>
       <div class="look">
         <p class="num">03</p>
         <h3>Metrics</h3>
-        <p>Aggregates over time: call counts, and averages and percentiles of response times. Senti compares the last hours with the hours before, and notices what is getting slower before your users do.</p>
+        <p>Totals over time: how many calls each endpoint gets and how long they take, including the slowest ones. Senti compares the last few hours with the hours before, so it notices what is getting slower before your users do.</p>
       </div>
       <div class="look">
         <p class="num">04</p>
         <h3>Telemetry</h3>
-        <p>System resources: CPU, memory, disk and connections. Senti correlates a slow page, a slow endpoint or a burst of errors with the resource that ran out.</p>
+        <p>How hard each server is working: its processor, memory, disk and connections. When a page or endpoint slows down, or errors suddenly increase, Senti looks for the resource that ran short at the same time.</p>
       </div>
     </div>
   </section>
@@ -876,79 +865,72 @@
   <section id="fleet">
     <div class="sechead"><h2>Every service, every instance</h2></div>
     <p class="intro">Your system is rarely one thing. Senti watches all your services, each built from its own repository, and every instance of each one, from a developer's laptop to production.</p>
-    <div class="fleet">
-      <table>
-        <thead><tr><th>Service and repository</th><th>Local</th><th>Test</th><th>Staging</th><th>Production</th></tr></thead>
-        <tbody>
-          <tr><th>Accounts API<span>accounts-api</span></th><td data-env="Local">9c41e2a</td><td data-env="Test">9c41e2a</td><td data-env="Staging">7d03b1f</td><td class="live" data-env="Production">5e8a6c0</td></tr>
-          <tr><th>Customer app<span>customer-app</span></th><td data-env="Local">b17f0d9</td><td data-env="Test">a52c3e4</td><td data-env="Staging">a52c3e4</td><td class="live" data-env="Production">a52c3e4</td></tr>
-          <tr><th>Payments service<span>payments</span></th><td data-env="Local">e60d8b2</td><td data-env="Test">e60d8b2</td><td data-env="Staging">e60d8b2</td><td class="live" data-env="Production">c9f1a73</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="app" aria-label="Senti's home screen: one row for each service, with a box for each of its instances showing how old the code it runs is, whether it answers, and how many findings wait for review">
+      <div class="app-bar"><svg class="waiting" viewBox="78 244 144 144" aria-hidden="true">
+        <g class="w-halo">
+          <line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><circle class="w-glow w-green" cx="150" cy="261" r="9" fill="#77CC8B" fill-opacity=".45"/><circle cx="150" cy="261" r="4.5" fill="#77CC8B"/>
+          <g transform="rotate(120 150 318)"><line x1="150" y1="276" x2="150" y2="267" stroke="#4FC4F4" stroke-width="2"/><circle class="w-glow w-red" cx="150" cy="264" r="9" fill="#F2766B" fill-opacity=".45"/><circle cx="150" cy="264" r="4.5" fill="#F2766B"/></g>
+          <g transform="rotate(240 150 318)"><line x1="150" y1="276" x2="150" y2="259" stroke="#4FC4F4" stroke-width="2"/><circle class="w-glow w-blue" cx="150" cy="256" r="9" fill="#5B8DEF" fill-opacity=".45"/><circle cx="150" cy="256" r="4.5" fill="#5B8DEF"/></g>
+          <circle cx="150" cy="318" r="42" fill="#232A3D" stroke="#4FC4F4" stroke-width="3"/>
+        </g>
+        <g class="w-lid">
+          <circle cx="150" cy="316" r="21" fill="#E9EDF0"/>
+          <g class="w-pupil"><circle cx="150" cy="316" r="9.5" fill="#1B2032"/><circle cx="146.5" cy="312.5" r="3" fill="#FFFFFF"/></g>
+        </g>
+      </svg><b>Senti</b><span class="nav">Feature requests</span><span class="nav">Goals</span><span class="nav">Fixed</span><span class="nav">Changes</span><span class="nav">Settings</span></div>
+      <div class="app-scroll"><div class="app-grid">
+        <div class="h">Service</div><div class="h">Local</div><div class="h">Production</div><div class="h">Changes</div><div><span class="svc">obp-api<span>scala</span></span></div><div><span class="pill sel">local<small>today</small><span class="d live"></span><span class="n">2</span></span></div><div><span class="pill">apisandbox<small>27d old</small><span class="d live"></span><span class="n">6</span></span><span class="pill">demo<small>1d old</small><span class="d live"></span><span class="n">8</span></span></div><div><span class="chg">Up to date</span></div><div class="focus"><i>Focus</i>Berlin Group endpoints and their connectors</div><div><span class="svc">api-manager<span>sveltekit</span></span></div><div><span class="pill">local<small>today</small><span class="d live"></span><span class="n">5</span></span></div><div><span class="pill">apisandbox<small>32d old</small><span class="d live"></span></span><span class="pill">demo<small>7d old</small><span class="d live"></span></span></div><div><span class="chg">4 to commit</span></div><div><span class="svc">portal<span>sveltekit</span></span></div><div><span class="pill">local<small>today</small><span class="d live"></span><span class="n">8</span></span></div><div><span class="pill">apisandbox<small>32d old</small><span class="d live"></span><span class="n">1</span></span><span class="pill">demo<small>7d old</small><span class="d live"></span></span></div><div><span class="chg">4 to commit</span></div><div><span class="svc">opey-ii<span>python</span></span></div><div><span class="pill">local<small>9d old</small><span class="d live"></span><span class="n">5</span></span></div><div><span class="pill">apisandbox<span class="d off"></span></span><span class="pill">demo<small>9d old</small><span class="d live"></span><span class="n">2</span></span></div><div><span class="chg">12 to commit</span></div><div><span class="svc">obp-mcp<span>python</span></span></div><div><span class="pill">local<small>9d old</small><span class="d live"></span><span class="n">2</span></span></div><div><span class="pill">apisandbox<span class="d off"></span></span><span class="pill">demo<small>9d old</small><span class="d live"></span><span class="n">1</span></span></div><div><span class="chg">Up to date</span></div>
+      </div></div>
+      <figcaption class="app-key"><span>Each box is one instance:</span><span><small>9d old</small> the age of the code it runs</span><span><span class="pill" style="padding:0;border:0;background:none"><span class="d"></span></span> answering</span><span><span class="pill" style="padding:0;border:0;background:none"><span class="d off"></span></span> not answering</span><span><span class="pill" style="padding:0;border:0;background:none"><span class="n">5</span></span> findings to review</span></figcaption>
+    </figure>
     <ul class="points">
-      <li><b>One Senti for all of it</b>Add as many services and instances as you run. Each is watched on its own and shown side by side</li>
-      <li><b>The code each instance runs</b>Every instance may run a different commit. Senti reads the exact one, so a finding points at the code that is really live there</li>
-      <li><b>Your names</b>Local, test, staging, pre-production, production: call your instances whatever your teams already call them</li>
-      <li><b>Learns per kind of code</b>What you accept or dismiss shapes the suggestions for every service of the same kind</li>
+      <li><b>Reads the code each instance really runs</b>Production is often weeks behind main. Senti reads the exact commit each instance runs, so a finding and its fix match what is live there</li>
+      <li><b>Your names, your focus</b>Name instances as your teams do, and tell Senti what to look at first</li>
     </ul>
   </section>
 
   <section id="setup">
-    <div class="sechead"><h2>One Senti, set up for your system</h2></div>
-    <p class="intro">We set Senti up with you, on your own infrastructure, around the system you already run. Nothing in your services needs to change.</p>
-    <ul class="points">
-      <li><b>Your services</b>Each API, app, site and service you want watched, and the repository each is built from</li>
-      <li><b>Your environments</b>Every instance, from a developer's laptop through test and staging to production, by the names your teams use</li>
-      <li><b>Your logs and metrics</b>Read from where you already keep them, such as Prometheus and Loki, with read-only credentials of its own</li>
-      <li><b>Your kind of code</b>Spring Boot, SvelteKit, Vue, Scala, Python, Rust, Go and more: what Senti should know about your languages and frameworks, how you build and test, and what matters most to you</li>
-    </ul>
+    <div class="sechead"><h2>Set up for your system</h2></div>
+    <p class="intro">Senti is configured around the system you already run.</p>
+    <div class="setup">
+      <ul class="points">
+        <li><b>Your services</b>Each API, app, site and service, and the repository it is built from</li>
+        <li><b>Your environments</b>Every instance, by the names your teams use</li>
+        <li><b>Your logs and metrics</b>Read where you keep them, such as Prometheus and Loki, with read-only credentials</li>
+        <li><b>Your kind of code</b>Spring Boot, SvelteKit, Vue, Scala, Python, Rust, Go and more; what you accept or dismiss shapes later suggestions</li>
+      </ul>
+      <svg class="waiting big" viewBox="78 244 144 144" aria-hidden="true">
+        <g class="w-halo">
+          <line x1="150" y1="276" x2="150" y2="264" stroke="#4FC4F4" stroke-width="2"/><circle class="w-glow w-green" cx="150" cy="261" r="9" fill="#77CC8B" fill-opacity=".45"/><circle cx="150" cy="261" r="4.5" fill="#77CC8B"/>
+          <g transform="rotate(120 150 318)"><line x1="150" y1="276" x2="150" y2="267" stroke="#4FC4F4" stroke-width="2"/><circle class="w-glow w-red" cx="150" cy="264" r="9" fill="#F2766B" fill-opacity=".45"/><circle cx="150" cy="264" r="4.5" fill="#F2766B"/></g>
+          <g transform="rotate(240 150 318)"><line x1="150" y1="276" x2="150" y2="259" stroke="#4FC4F4" stroke-width="2"/><circle class="w-glow w-blue" cx="150" cy="256" r="9" fill="#5B8DEF" fill-opacity=".45"/><circle cx="150" cy="256" r="4.5" fill="#5B8DEF"/></g>
+          <circle cx="150" cy="318" r="42" fill="#232A3D" stroke="#4FC4F4" stroke-width="3"/>
+        </g>
+        <g class="w-lid">
+          <circle cx="150" cy="316" r="21" fill="#E9EDF0"/>
+          <g class="w-pupil"><circle cx="150" cy="316" r="9.5" fill="#1B2032"/><circle cx="146.5" cy="312.5" r="3" fill="#FFFFFF"/></g>
+        </g>
+      </svg>
+    </div>
   </section>
 
   <section id="requirements">
     <div class="sechead"><h2>Requirements in a company environment</h2></div>
-    <div class="req">
-      <table>
-        <thead><tr><th scope="col">Area</th><th scope="col">What is needed</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Server</th><td>One Linux host or container with Python 3.11+, git and Claude Code. Data is kept in local SQLite files. Trivy, to scan container images (its vulnerability database takes a few GB).</td></tr>
-          <tr><th scope="row">Network</th><td>Outbound HTTPS to the watched systems (or their Prometheus and Loki), the identity provider and the AI model. Inbound only to the Senti web page.</td></tr>
-          <tr><th scope="row">Monitored system</th><td>Any service with its logs in Loki and its metrics in Prometheus. Configured for OBP: OBP-API's own log cache (Redis) and Telemetry, and its apps. Custom connectors are possible.</td></tr>
-          <tr><th scope="row">Access</th><td>Its own machine identity (OAuth2 client credentials from the company's OpenID Connect provider), with read-only Scopes. No user account. Read access to Prometheus and Loki. Read access to the GitHub Actions builds.</td></tr>
-          <tr><th scope="row">Source code</th><td>A checkout of the running code on the same host, read with git.</td></tr>
-          <tr><th scope="row">AI model</th><td>Claude Code with an Anthropic account or API key, or pointed at a model on the company's own servers through an Anthropic-compatible API.</td></tr>
-          <tr><th scope="row">Data to the model</th><td>Log patterns with samples, metrics and source code. Personal data and secrets in log samples are replaced by keyed hashes before they are stored, but the model provider must be approved for source code and log data. With a model on the company's own servers, nothing leaves them.</td></tr>
-          <tr><th scope="row">Cost control</th><td>A Claude Max plan, or a spending cap per run. Analysis runs only when something is new.</td></tr>
-          <tr><th scope="row">Isolation</th><td>Runs as its own operating system user. The agent may only run Senti's commands and read-only git, and write to its work folder. Each AI run is held to its own instance or service, and fixes are prepared in a separate working copy.</td></tr>
-          <tr><th scope="row">Web page</th><td>Runs on localhost, or behind the company's authenticating reverse proxy.</td></tr>
-          <tr><th scope="row">People</th><td>Someone to set up access to the logs and telemetry; developers who own the code and decide on fixes.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="status">
-    <div class="sechead"><h2>Status and limits</h2></div>
     <ul class="points">
-      <li><b>In daily use</b>By TESOBE, on its own OBP-API instances and OBP apps.</li>
-      <li><b>Several services, several environments</b>One Senti can watch several services, each in several environments.</li>
+      <li><b>A server</b>A Linux host or container on your own infrastructure</li>
+      <li><b>Read-only access</b>To your logs, metrics and builds, with a machine identity of its own and no user account</li>
+      <li><b>Your code</b>A copy of the code each instance runs</li>
+      <li><b>An AI model</b>Anthropic's, or one on your own servers; personal details in logs are replaced before anything is sent</li>
+      <li><b>People</b>Someone to set up access, and developers who decide on fixes</li>
     </ul>
   </section>
 
-  <section id="obp">
-    <div class="sechead"><h2>Running OBP?</h2></div>
-    <div class="obp-box">
-      <h3><span class="obp-dot" aria-hidden="true"></span>Senti configured for OBP</h3>
-      <p>Senti comes ready for the Open Bank Project: OBP-API and its apps, API Explorer, API Manager, the Portal, Cohort, Conformator, OBP-OIDC, Opey II, OBP-MCP and OBP-Stripe. Point it at your OBP-API and it finds the apps by itself, and it already knows OBP's Roles, connectors and history.</p>
-      <p><a href="https://obp-api-product.tesobe.com/senti.html">More about Senti configured for OBP</a></p>
-    </div>
-  </section>
-
   <section id="talk">
-    <div class="sechead"><h2>Talk to us</h2></div>
+    <div class="sechead"><h2>We can help you get set up</h2></div>
     <div class="contact">
       <div class="contact-text">
-      <p>Tell us what you would like Senti to watch - an API, an app, a website or a service - and what it runs on.</p>
+      <p>TESOBE can advise you on how to use Senti in your company, and configure and customise it to your needs.</p>
+      <p>Get in touch to tell us what Senti might watch!</p>
       <p class="mailto"><a href="https://www.tesobe.com/#contact">Contact TESOBE</a></p>
       <p>Source: <a href="https://github.com/TESOBE/Senti">github.com/TESOBE/Senti</a> (AGPL-3.0)</p>
       </div>
