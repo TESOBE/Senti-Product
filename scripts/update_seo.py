@@ -31,20 +31,29 @@ SHARE_IMAGE_ALT = 'TESOBE Senti: watches your APIs and apps, and suggests what m
 # Each page: its file, its title, the heading it is listed under in llms.txt, and for a product page the software it
 # describes (with its repository when the code is public). The order is the order of the sitemap and llms.txt.
 PAGES = [
-    {'file': 'index.html', 'title': 'TESOBE Senti: watches your APIs and apps, and suggests security and performance fixes', 'group': 'Senti',
-     'app': {'name': 'TESOBE Senti', 'category': 'DeveloperApplication'}},
+    {'file': 'index.html', 'title': 'TESOBE Senti: open-source AI agent for security and performance fixes', 'group': 'Senti',
+     'app': {'name': 'TESOBE Senti', 'category': 'DeveloperApplication', 'repo': 'https://github.com/TESOBE/Senti'}},
 ]
 
 # llms.txt: the summary under the site's name, more detail, and links beyond this site's own pages.
 LLMS_SUMMARY = (
-    'TESOBE Senti is a semi-proactive AI agent that runs beside development, staging and production systems. It combines '
-    'their logs, metrics and telemetry (its own collectors, or Prometheus and Loki) with the source code behind them, finds '
-    'the bugs, slowdowns and security holes that matter most, and proposes code fixes that a developer reviews and commits. '
-    'It runs on the customer\'s own infrastructure, as its own operating system user with read-only access, and uses Claude '
-    'Code with a spending cap per run. It is made by TESOBE GmbH in Berlin, and comes configured for the Open Bank Project '
-    '(OBP-API and its apps). Source: https://github.com/TESOBE/Senti (AGPL-3.0).'
+    'TESOBE Senti is an open-source AI agent that watches APIs, apps, services and websites. It reads their source code, '
+    'logs, metrics and telemetry, finds the bugs, slowdowns and security holes that matter most, and suggests code fixes '
+    'that a developer reviews and commits. It runs on the company\'s own infrastructure with read-only access. It is made '
+    'by TESOBE GmbH in Berlin. Source: https://github.com/TESOBE/Senti (AGPL-3.0).'
 )
-LLMS_DETAILS = ''
+LLMS_DETAILS = (
+    'What Senti looks at: the source code behind each page and endpoint people can reach (the exact version each instance '
+    'runs); logs, with the lines about the same problem put together and personal and secret details replaced before they '
+    'are kept; metrics, comparing the last few hours with the hours before; and telemetry, how hard each server is working.\n\n'
+    'One Senti watches several services, each built from its own repository, and every instance of each one, from a '
+    'developer\'s laptop to production. Logs and metrics can come from Prometheus and Loki.\n\n'
+    'Requirements: a Linux host or container on the company\'s own infrastructure; read-only access to logs, metrics and '
+    'builds, with a machine identity of its own; a copy of the code each instance runs; an AI model, Anthropic\'s (through '
+    'Claude Code) or one on the company\'s own servers; and developers who decide on fixes.\n\n'
+    'TESOBE can advise a company on how to use Senti, and configure and customise it to its needs. It comes configured for '
+    'the Open Bank Project (OBP-API and its apps).'
+)
 LLMS_MORE = {
     'Optional': [
         ('Senti configured for OBP', 'https://obp-api-product.tesobe.com/senti.html', 'Senti ready for OBP-API and its apps.'),
@@ -61,7 +70,7 @@ TESOBE = {
     '@id': 'https://www.tesobe.com/#organization',
     'name': 'TESOBE GmbH',
     'url': 'https://www.tesobe.com',
-    'sameAs': ['https://github.com/OpenBankProject', 'https://www.openbankproject.com'],
+    'sameAs': ['https://github.com/TESOBE', 'https://github.com/OpenBankProject', 'https://www.openbankproject.com'],
 }
 
 
@@ -97,7 +106,7 @@ def structured_data(page, description):
             'description': description,
             'url': url,
             'applicationCategory': app['category'],
-            'operatingSystem': 'Linux, Docker, Kubernetes',
+            'operatingSystem': 'Linux',
             'license': LICENCE,
             'author': {'@id': TESOBE['@id']},
             'publisher': {'@id': TESOBE['@id']},

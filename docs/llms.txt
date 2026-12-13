@@ -1,10 +1,18 @@
 # TESOBE Senti
 
-> TESOBE Senti is a semi-proactive AI agent that runs beside development, staging and production systems. It combines their logs, metrics and telemetry (its own collectors, or Prometheus and Loki) with the source code behind them, finds the bugs, slowdowns and security holes that matter most, and proposes code fixes that a developer reviews and commits. It runs on the customer's own infrastructure, as its own operating system user with read-only access, and uses Claude Code with a spending cap per run. It is made by TESOBE GmbH in Berlin, and comes configured for the Open Bank Project (OBP-API and its apps). Source: https://github.com/TESOBE/Senti (AGPL-3.0).
+> TESOBE Senti is an open-source AI agent that watches APIs, apps, services and websites. It reads their source code, logs, metrics and telemetry, finds the bugs, slowdowns and security holes that matter most, and suggests code fixes that a developer reviews and commits. It runs on the company's own infrastructure with read-only access. It is made by TESOBE GmbH in Berlin. Source: https://github.com/TESOBE/Senti (AGPL-3.0).
+
+What Senti looks at: the source code behind each page and endpoint people can reach (the exact version each instance runs); logs, with the lines about the same problem put together and personal and secret details replaced before they are kept; metrics, comparing the last few hours with the hours before; and telemetry, how hard each server is working.
+
+One Senti watches several services, each built from its own repository, and every instance of each one, from a developer's laptop to production. Logs and metrics can come from Prometheus and Loki.
+
+Requirements: a Linux host or container on the company's own infrastructure; read-only access to logs, metrics and builds, with a machine identity of its own; a copy of the code each instance runs; an AI model, Anthropic's (through Claude Code) or one on the company's own servers; and developers who decide on fixes.
+
+TESOBE can advise a company on how to use Senti, and configure and customise it to its needs. It comes configured for the Open Bank Project (OBP-API and its apps).
 
 ## Senti
 
-- [TESOBE Senti: watches your APIs and apps, and suggests security and performance fixes](https://senti.tesobe.com/): TESOBE Senti is an AI agent that runs beside development, staging and production systems. It combines their logs, metrics and telemetry with the source code behind them, finds the bugs, slowdowns and security holes that matter most, and proposes code fixes for a developer to review.
+- [TESOBE Senti: open-source AI agent for security and performance fixes](https://senti.tesobe.com/): Senti is an open-source AI agent that reads your source code, logs and metrics, finds the bugs, slowdowns and security holes that matter, and suggests fixes.
 
 ## Optional
 
